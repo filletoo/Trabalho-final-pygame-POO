@@ -1,84 +1,131 @@
+import random
+from configuracoes import Settings
+from game_functions import check_colisoes, check_eventos
+from inimigos import NaveInimiga, Nuvem, Raio
+from player import Aviao
 import pygame
 from pygame.sprite import Group
-from configuracoes import Settings
-from inimigos import NaveInimiga, Nuvem, Raio, Bullet
-from player import Aviao
-from game_functions import *
-import random
+from tiros import TiroInimigo, TiroPlayer
 
-def run_game():
-    pygame.init()
-    configs = Settings()
-    tela = pygame.display.set_mode((configs.screen_width, configs.screen_height))
+class Vida:
+    def __init__(self, screen: pygame.Surface, configs: Settings):
+        self.screen = screen
+        self.configs = configs
 
-    player = Aviao(tela, configs)
-    naves: Group[NaveInimiga] = Group()
-    balas_inimigas: Group[Bullet] = Group()
-    balas_player: Group[Bullet] = Group()
-    nuvens: Group[Nuvem] = Group()
-    raios: Group[Raio] = Group()
+        self.image = pygame.image.load('images/vida.png')
+        self.image = pygame.transform.scale(self.image,  self.configs.tam_vida)
+        self.rect = self.image.get_rect()
 
-    ticks = 0
-    clk = pygame.Clock()
-    quit = False
-
-    while not quit:
-        tela.fill('green')
-    
-        for evento in pygame.event.get():
-            if evento.type == pygame.QUIT:
-                quit = True
-                break
-    
-            if evento.type == pygame.KEYDOWN or evento.type == pygame.KEYUP:
-                check_eventos(evento, player)
-    
-        #spawnar tarefa a cada tantos segundos
-        if ticks % 80 == 0:
-            tipo = random.choice(['normal', 'alt'])
-            y = random.choice(range(0, tela.height))
-            nova_nave = NaveInimiga(tela, configs, tipo, tela.width, y)
-            naves.add(nova_nave)
-
-            #nova_nuvem = Nuvem(tela, configs, tela.width, 10)
-            #nuvens.add(nova_nuvem)
-
-        if ticks % 70 == 0:
-            for nave in naves:
-                nave.atirar(balas_inimigas)
-
-            #for nuvem in nuvens:
-                #nuvem.jogar_raio(raios)
-
-        if ticks % (10*40) == 0:
-            naves.empty()
-            balas_inimigas.empty()
-            nuvens.empty()
-            raios.empty()
-            balas_player.empty()
-
-        if player.vida <= 0:
-            derrota = True
-    
-        player.mover()
-        player.atirar(balas_player)
-        balas_player.update()
-
-        naves.update()
-        balas_inimigas.update()
-        nuvens.update()
-        raios.update()
-
-        player.draw()
-        naves.draw(tela)
-        balas_inimigas.draw(tela)
-        nuvens.draw(tela)
-        raios.draw(tela)
-        balas_player.draw(tela)
+        #seta a posição inicial
+        self.rect.topleft = (15,15)
+        self.fonte_vida = pygame.font.SysFont("arial", 25, bold=True)
         
-        pygame.display.update()
-    
-        clk.tick(40)
-        ticks += 1
 
-run_game()
+    def exibir_vida(self, vida: int):
+        qn_vida = self.fonte_vida.render(f"x {vida}", True, self.configs.vermelho)
+
+        texto_rect = qn_vida.get_rect()
+        texto_rect.midleft = (self.rect.right + 8, self.rect.centery)
+
+        self.screen.blit(self.image, self.rect)
+        self.screen.blit(qn_vida, texto_rect)
+
+class Jogo:
+
+  def __init__(self):
+    pygame.init()
+    self.configs = Settings()
+    self.tela = pygame.display.set_mode(
+        (self.configs.screen_width, self.configs.screen_height)
+    )
+
+    self.fonte = pygame.font.SysFont("arial", 48, bold=True)
+    self.fonte_ins = pygame.font.SysFont("arial", 25, bold=True)
+    self.texto = self.fonte.render("Game Over!", True, self.configs.vermelho)
+    self.instrucao = self.fonte_ins.render(
+        "Pressione [R] para Jogar Novamente ou [ESC] para Sair",
+        True,
+        self.configs.azul_marinho,
+    )
+
+    self.image = pygame.image.load("images/fundo.jpg").convert()
+    self.image = pygame.transform.scale(self.image, self.configs.tam_fum)
+    self.rect = self.image.get_rect()
+
+    self.vida = Vida(self.tela, self.configs)
+
+    self.clk = pygame.Clock()
+    self.quit = False
+    self.resetar()
+
+  def resetar(self):
+    self.player = Aviao(self.tela, self.configs)
+    self.naves: Group[NaveInimiga] = Group()
+    self.balas_inimigas: Group[TiroInimigo] = Group()
+    self.balas_player: Group[TiroPlayer] = Group()
+    self.nuvens: Group[Nuvem] = Group()
+    self.raios: Group[Raio] = Group()
+    self.ticks = 0
+
+  def run_game(self):
+    while not self.quit:
+      self.tela.blit(self.image, self.rect)
+
+      for evento in pygame.event.get():
+        if evento.type == pygame.QUIT:
+          self.quit = True
+          break
+
+        if evento.type == pygame.KEYDOWN or evento.type == pygame.KEYUP:
+          check_eventos(evento, self.player)
+
+      if self.player.vida > 0:
+        if self.ticks % 80 == 0:
+          tipo = random.choice(["normal", "alt"])
+          limite_y = self.tela.height - self.configs.tam_nave[1]
+          y = random.randint(0, limite_y)
+          nova_nave = NaveInimiga(
+              self.tela, self.configs, tipo, self.tela.width, y
+          )
+          self.naves.add(nova_nave)
+
+        if self.ticks % 70 == 0:
+          for nave in self.naves:
+            nave.atirar(self.balas_inimigas)
+
+        self.player.mover()
+        self.player.atirar(self.balas_player)
+        self.balas_player.update()
+
+        self.naves.update()
+        self.balas_inimigas.update()
+        self.nuvens.update()
+        self.raios.update()
+
+        check_colisoes(
+            self.player,
+            self.naves,
+            self.balas_player,
+            self.balas_inimigas,
+            self.nuvens,
+            self.raios,
+        )
+
+        self.player.draw()
+        self.naves.draw(self.tela)
+        self.balas_inimigas.draw(self.tela)
+        self.nuvens.draw(self.tela)
+        self.raios.draw(self.tela)
+        self.balas_player.draw(self.tela)
+        self.vida.exibir_vida(self.player.vida)
+
+        self.ticks += 1
+      else:
+        self.tela.blit(self.texto, (270, 230))
+        self.tela.blit(self.instrucao, (95, 300))
+
+        if self.player.jogar_de_novo:
+          self.resetar()
+
+      pygame.display.update()
+      self.clk.tick(40)
