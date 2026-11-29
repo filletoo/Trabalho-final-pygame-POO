@@ -12,6 +12,7 @@ class Settings():
         self.nave_spd = -3
         self.nuvem_spd = -5
         self.bullet_spd = 5
+        self.nave_tiro = 12.0
 
         #vidas e danos
         self.player_vida = 5
@@ -20,6 +21,7 @@ class Settings():
         self.player_dano = 1
         self.nave_dano = 1
         self.nuvem_dano = 2
+        self.kill = 0
 
         #angulo de tiro da nave alternativa
         self.nave_angle = 30
@@ -29,5 +31,13 @@ class Settings():
         self.tam_player = (200, 100)
         self.tam_bullet = (50, 50)
         self.tam_nave = (200, 100)
+        self.tam_tiro_nave = (25, 15)
         self.tam_nuvem = (100, 70)
         self.tam_raio = 50 #só a largura
+        self.tam_fum = (800,600)
+        self.tam_vida = (40,40)
+
+        #cores
+        self.vermelho = (255, 0, 0)
+        self.azul_marinho = (0, 51, 102)
+        
