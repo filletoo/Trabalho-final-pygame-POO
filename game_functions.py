@@ -1,3 +1,5 @@
+import sys
+from pygame.sprite import Group
 import pygame
 from player import Aviao
 
@@ -24,6 +26,9 @@ def check_eventos(evento, player: Aviao):
 
         if evento.key == pygame.K_q or evento.key == pygame.K_ESCAPE:
             pygame.quit()
+            sys.exit()
+        if evento.key == pygame.K_r:
+           player.jogar_de_novo = True
 
     if evento.type == pygame.KEYUP:
         if evento.key == pygame.K_d:
@@ -40,3 +45,48 @@ def check_eventos(evento, player: Aviao):
 
         if evento.key == pygame.K_SPACE:
             player.atirando = False
+
+        if evento.key == pygame.K_r:
+            player.jogar_de_novo = False
+
+def check_colisoes(
+    player: Aviao,
+    naves: Group,
+    balas_player: Group,
+    balas_inimigas: Group,
+    nuvens: Group,
+    raios: Group,
+):
+  # 1. Tiros do player acertando naves inimigas (usa a hitbox na ponta do tiro)
+  acertos_naves = pygame.sprite.groupcollide(
+      balas_player,
+      naves,
+      True,  # destrói o tiro ao acertar
+      False,  # não destrói a nave imediatamente para descontar a vida
+      collided=lambda bala, nave: bala.hitbox.colliderect(nave.rect),
+  )
+  for bala, naves_atingidas in acertos_naves.items():
+    for nave in naves_atingidas:
+      nave.vida -= bala.dano
+      if nave.vida <= 0:
+        nave.kill()
+
+  # 2. Tiros inimigos acertando o player
+  acertos_player = pygame.sprite.spritecollide(
+      player,
+      balas_inimigas,
+      True,  # destrói o tiro inimigo ao acertar
+      collided=lambda p, bala: p.rect.colliderect(bala.hitbox),
+  )
+  for bala in acertos_player:
+    player.vida -= bala.dano
+
+  # 3. Colisão direta de naves, nuvens ou raios contra o player
+  for nave in pygame.sprite.spritecollide(player, naves, True):
+    player.vida -= nave.dano
+
+  for nuvem in pygame.sprite.spritecollide(player, nuvens, True):
+    player.vida -= nuvem.dano
+
+  for raio in pygame.sprite.spritecollide(player, raios, True):
+    player.vida -= raio.dano
