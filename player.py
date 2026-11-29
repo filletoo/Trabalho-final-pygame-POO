@@ -1,13 +1,15 @@
 import pygame
 from pygame.sprite import Sprite, Group
 from configuracoes import Settings
-from inimigos import Bullet
+from tiros import TiroPlayer
 from math import *
 import random
 
 class Aviao(Sprite):
     def __init__(self, screen: pygame.Surface, configs: Settings):
         super(Aviao, self).__init__()
+        self.ultimo_tiro = 0
+        self.cooldown_tiro = 250
 
         self.screen = screen
         self.configs = configs
@@ -17,13 +19,16 @@ class Aviao(Sprite):
         self.rect = self.image.get_rect()
         self.screen_rect = screen.get_rect()
 
+
         #seta a posição inicial
         self.rect.centery = screen.height//2
         self.rect.left = screen.width*0.10
+   
 
         self.vida = configs.player_vida
         self.dano = configs.player_dano
         self.speed = configs.player_spd
+
 
         #flags de movimento
         self.moving_right = False
@@ -31,6 +36,7 @@ class Aviao(Sprite):
         self.moving_up = False
         self.moving_down = False
         self.atirando = False
+        self.jogar_de_novo = False
 
     def draw(self):
         self.screen.blit(self.image, self.rect)
@@ -55,6 +61,8 @@ class Aviao(Sprite):
         return False
 
     def atirar(self, balas: Group):
-        if self.atirando:
-            bala = Bullet(self.screen, self.configs, self)
+        time = pygame.time.get_ticks()
+        if self.atirando and (time - self.ultimo_tiro >= self.cooldown_tiro ):
+            bala = TiroPlayer(self.screen, self.configs, self)
             balas.add(bala)
+            self.ultimo_tiro = time
