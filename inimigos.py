@@ -1,6 +1,7 @@
 import pygame
 from pygame.sprite import Sprite, Group
 from configuracoes import Settings
+from tiros import TiroInimigo
 import math
 
 class NaveInimiga(Sprite):
@@ -22,6 +23,7 @@ class NaveInimiga(Sprite):
         self.image = pygame.transform.scale(self.image, configs.tam_nave)
         self.rect = self.image.get_rect()
         self.screen_rect = screen.get_rect()
+    
 
         #posicao inicial
         self.rect.x = posx
@@ -32,10 +34,12 @@ class NaveInimiga(Sprite):
 
     def update(self):
         self.rect.x += self.speed
+        if self.rect.right < 0:
+            self.kill() #para eles nao atirar de fora da tela 
 
     def atirar(self, balas: Group):
         if self.tipo == 'normal':
-            bala = Bullet(self.screen, self.configs, self)
+            bala = TiroInimigo(self.screen, self.configs, self)
             balas.add(bala)
 
         elif self.tipo == 'alt':
@@ -47,7 +51,7 @@ class NaveInimiga(Sprite):
             angulos = list(range(ang_inicial, ang_final + 1, step))
             for a in angulos:
                 a *= math.pi/180
-                bala = Bullet(self.screen, self.configs, self)
+                bala = TiroInimigo(self.screen, self.configs, self)
                 bala.speedx = bala.speed*math.cos(a)
                 bala.speedy = bala.speed*math.sin(a)
                 balas.add(bala)
@@ -111,31 +115,4 @@ class Raio(Sprite):
     def draw(self):
         self.screen.blit(self.image, self.rect)
 
-class Bullet(Sprite):
-    def __init__(self, screen, configs: Settings, dono):
-        super(Bullet, self).__init__()
-        self.screen = screen
-        self.configs = configs
 
-        #configuracoes
-        self.dano = dono.dano
-        self.speed = dono.speed + (configs.bullet_spd if dono.speed > 0 else -(configs.bullet_spd))
-        self.speedx = self.speed
-        self.speedy = 0
-
-        #imagem
-        self.image = pygame.image.load("images/bullet.png")
-        self.image = pygame.transform.scale(self.image, configs.tam_bullet)
-        self.rect = self.image.get_rect()
-        self.screen_rect = screen.get_rect()
-
-        #posicao inicial
-        self.rect.centery = dono.rect.centery
-        self.rect.x = dono.rect.right if dono.speed > 0 else dono.rect.left 
-
-    def draw(self):
-        self.screen.blit(self.image, self.rect)
-
-    def update(self):
-        self.rect.x += self.speedx
-        self.rect.y += self.speedy
