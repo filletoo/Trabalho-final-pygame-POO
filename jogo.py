@@ -7,6 +7,29 @@ import pygame
 from pygame.sprite import Group
 from tiros import TiroInimigo, TiroPlayer
 
+class Pontos:
+  def __init__(self, screen: pygame.Surface, configs: Settings):
+    self.screen = screen
+    self.configs = configs
+
+    self.image = pygame.image.load('images/pontos.png').convert()
+    self.image.set_colorkey((0, 0, 0))
+    self.image = pygame.transform.scale(self.image,  self.configs.tam_pontos)
+    self.rect = self.image.get_rect()
+
+    self.rect.topright = (725, 23)
+    self.fonte_vida = pygame.font.SysFont("arial", 25, bold=True)
+
+  def exibir_pontos(self, ponto: int):
+      qn_ponto = self.fonte_vida.render(f"x {ponto}", True, self.configs.vermelho)
+
+      texto_rect = qn_ponto.get_rect()
+      texto_rect.midleft = (self.rect.right + 8, self.rect.centery - 4)
+
+      self.screen.blit(self.image, self.rect)
+      self.screen.blit(qn_ponto, texto_rect)
+
+
 class Vida:
     def __init__(self, screen: pygame.Surface, configs: Settings):
         self.screen = screen
@@ -53,6 +76,7 @@ class Jogo:
     self.rect = self.image.get_rect()
 
     self.vida = Vida(self.tela, self.configs)
+    self.pontos = Pontos(self.tela, self.configs)
 
     self.clk = pygame.Clock()
     self.quit = False
@@ -118,6 +142,7 @@ class Jogo:
         self.raios.draw(self.tela)
         self.balas_player.draw(self.tela)
         self.vida.exibir_vida(self.player.vida)
+        self.pontos.exibir_pontos(self.player.pontos)  
 
         self.ticks += 1
       else:
