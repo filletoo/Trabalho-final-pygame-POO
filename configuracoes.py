@@ -29,17 +29,19 @@ class Settings():
         self.nave_tiros = 3
 
         #tamanhos (largura, altura)
-        self.tam_player = (200, 100)
-        self.tam_bullet = (50, 50)
-        self.tam_nave = (200, 100)
+        self.tam_player = (150, 50)
+        self.tam_bullet = (35, 35)
+        self.tam_nave = (170, 70)
         self.tam_tiro_nave = (25, 15)
         self.tam_nuvem = (100, 70)
         self.tam_raio = 50 #só a largura
         self.tam_fum = (800,600)
         self.tam_vida = (40,40)
         self.tam_pontos = (30,30)
+        self.tam_menu = (800,600)
 
         #cores
         self.vermelho = (255, 0, 0)
         self.azul_marinho = (0, 51, 102)
+        self.dorado = (211, 175, 55)
         
