@@ -70,6 +70,7 @@ def check_colisoes(
       nave.vida -= bala.dano
       if nave.vida <= 0:
         nave.kill()
+        player.pontos += 1
 
   # 2. Tiros inimigos acertando o player
   acertos_player = pygame.sprite.spritecollide(
