@@ -30,6 +30,9 @@ def check_eventos(evento, player: Aviao):
         if evento.key == pygame.K_r:
            player.jogar_de_novo = True
 
+        if evento.key == pygame.K_RETURN:
+           player.jogar = True
+
     if evento.type == pygame.KEYUP:
         if evento.key == pygame.K_d:
             player.moving_right = False
@@ -48,6 +51,7 @@ def check_eventos(evento, player: Aviao):
 
         if evento.key == pygame.K_r:
             player.jogar_de_novo = False
+
 
 def check_colisoes(
     player: Aviao,
