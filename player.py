@@ -28,6 +28,7 @@ class Aviao(Sprite):
         self.vida = configs.player_vida
         self.dano = configs.player_dano
         self.speed = configs.player_spd
+        self.pontos = configs.pontos
 
 
         #flags de movimento
