@@ -30,7 +30,6 @@ class Aviao(Sprite):
         self.speed = configs.player_spd
         self.pontos = configs.pontos
 
-
         #flags de movimento
         self.moving_right = False
         self.moving_left = False
@@ -38,6 +37,7 @@ class Aviao(Sprite):
         self.moving_down = False
         self.atirando = False
         self.jogar_de_novo = False
+        self.jogar = False
 
     def draw(self):
         self.screen.blit(self.image, self.rect)
