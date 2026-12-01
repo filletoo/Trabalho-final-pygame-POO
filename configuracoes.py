@@ -18,6 +18,7 @@ class Settings():
         self.player_vida = 5
         self.nave_vida = 2
 
+        self.pontos = 0
         self.player_dano = 1
         self.nave_dano = 1
         self.nuvem_dano = 2
@@ -36,6 +37,7 @@ class Settings():
         self.tam_raio = 50 #só a largura
         self.tam_fum = (800,600)
         self.tam_vida = (40,40)
+        self.tam_pontos = (30,30)
 
         #cores
         self.vermelho = (255, 0, 0)
