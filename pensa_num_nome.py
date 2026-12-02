@@ -9,6 +9,7 @@ class Menu(Sprite):
     self.configs = configs
     
     self.son_de_fundo = pygame.mixer.Sound("sounds/trilha_fundo.wav")
+    self.son_de_fundo.set_volume(0.25)
     self.image = pygame.image.load('images/menu.jpg')
     self.image = pygame.transform.scale(self.image,  self.configs.tam_menu)
     self.rect = self.image.get_rect()
