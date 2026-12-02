@@ -25,6 +25,10 @@ class Jogo:
         self.configs.dorado,
     )
 
+    #self.son_de_fundo = pygame.mixer.Sound("sounds/trilha_fundo.wav")
+    #self.son_de_fundo.set_volume(0.10)
+    self.tocar_game_over = True
+    self.son_game_over = pygame.mixer.Sound("sounds/game_over.wav")
     self.image = pygame.image.load("images/fundo.jpg").convert()
     self.image = pygame.transform.scale(self.image, self.configs.tam_fum)
     self.rect = self.image.get_rect()
@@ -47,6 +51,7 @@ class Jogo:
     self.raios: Group[Raio] = Group()
     self.explosoes: Group[Explosao] = Group()
     self.ticks = 0
+    self.tocar_game_over = True
 
   def run_game(self):
     while not self.quit: 
@@ -62,8 +67,9 @@ class Jogo:
 
       if self.player.jogar is False :
           self.menu.exibir_menu()
+          self.menu.son_de_fundo.play()
       else:    
-
+        
         if self.player.vida > 0:
           self.ultimo_spawn = spawn_nave_wave(self.tela, self.naves, self.ultimo_spawn, self.configs)
 
@@ -100,9 +106,14 @@ class Jogo:
           self.balas_player.draw(self.tela)
           self.vida.exibir_vida(self.player.vida)
           self.pontos.exibir_pontos(self.player.pontos)
+          #self.son_de_fundo.play()
 
           self.ticks += 1
         else:
+          if self.tocar_game_over:
+            self.son_game_over.play()
+            self.tocar_game_over = False
+
           self.tela.blit(self.texto, (270, 230))
           self.tela.blit(self.instrucao, (95, 300))
 
