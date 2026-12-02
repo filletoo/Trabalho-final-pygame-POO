@@ -16,6 +16,7 @@ class Aviao(Sprite):
 
         self.image = pygame.image.load('images/aviao.png')
         self.image = pygame.transform.scale(self.image, configs.tam_player)
+        self.son = pygame.mixer.Sound("sounds/dano.wav")
         self.rect = self.image.get_rect()
         self.screen_rect = screen.get_rect()
 
@@ -66,4 +67,5 @@ class Aviao(Sprite):
         if self.atirando and (time - self.ultimo_tiro >= self.cooldown_tiro ):
             bala = TiroPlayer(self.screen, self.configs, self)
             balas.add(bala)
+            bala.son.play()
             self.ultimo_tiro = time
