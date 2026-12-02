@@ -60,3 +60,47 @@ class Vida(Sprite):
 
         self.screen.blit(self.image, self.rect)
         self.screen.blit(qn_vida, texto_rect)
+
+class Explosao(Sprite):
+  def __init__(self, screen: pygame.Surface, configs: Settings, posx, posy):
+    super(Explosao, self).__init__()
+    self.screen = screen
+    self.screen_rect = screen.get_rect()
+    self.configs = configs
+
+    #imagem
+    self.quant_frames = 5
+    self.frames = []
+    self.rects = []
+    self.ultimo_frame = pygame.time.get_ticks()
+    self.frame_atual = 0
+
+    for i in range(1, self.quant_frames + 1):
+       frame = pygame.image.load(f"images/explosoes/explosao_{i}.jpg").convert_alpha()
+       frame = pygame.transform.scale(frame, configs.tam_explosao)
+       self.frames.append(frame)
+       self.rects.append(frame.get_rect())
+
+    self.image = self.frames[0]
+    self.rect = self.image.get_rect()
+
+    #posicao inicial
+    self.rect.x = posx
+    self.rect.y = posy
+
+  def update(self):
+     time = pygame.time.get_ticks()
+     intervalo = self.configs.explosao_duracao / self.quant_frames
+     if self.frame_atual > self.quant_frames - 1:
+        self.kill()
+
+     elif (time - self.ultimo_frame) >= intervalo:
+        self.image = self.frames[self.frame_atual]
+        self.frame_atual += 1
+        posx, posy = self.rect.x, self.rect.y
+        self.rect = self.image.get_rect()
+        self.rect.x, self.rect.y = posx, posy
+        self.ultimo_frame = time
+
+  def draw(self):
+     self.screen.blit(self.image, self.rect)

@@ -5,6 +5,7 @@ from player import Aviao
 from configuracoes import Settings
 from inimigos import NaveInimiga
 import random
+from pensa_num_nome import Explosao
 
 def check_eventos(evento, player: Aviao):
     check_keydown_events(evento, player)
@@ -79,12 +80,15 @@ def spawn_nave_wave(screen, naves: Group, ultimo_spawn, configs: Settings):
     return ultimo_spawn
 
 def check_colisoes(
+    screen: pygame.Surface,
+    configs,
     player: Aviao,
-    naves: Group,
+    naves: Group[NaveInimiga],
     balas_player: Group,
     balas_inimigas: Group,
     nuvens: Group,
     raios: Group,
+    explosoes: Group
 ):
   # 1. Tiros do player acertando naves inimigas (usa a hitbox na ponta do tiro)
   acertos_naves = pygame.sprite.groupcollide(
@@ -98,6 +102,8 @@ def check_colisoes(
     for nave in naves_atingidas:
       nave.vida -= bala.dano
       if nave.vida <= 0:
+        explosao = Explosao(screen, configs, nave.rect.x, nave.rect.top)
+        explosoes.add(explosao)
         nave.kill()
         player.pontos += 1
 

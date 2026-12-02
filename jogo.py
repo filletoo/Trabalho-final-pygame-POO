@@ -6,7 +6,7 @@ from player import Aviao
 import pygame
 from pygame.sprite import Group
 from tiros import TiroInimigo, TiroPlayer
-from pensa_num_nome import Menu, Pontos, Vida
+from pensa_num_nome import Menu, Pontos, Vida, Explosao
 
 class Jogo:
   def __init__(self):
@@ -35,7 +35,7 @@ class Jogo:
 
     self.clk = pygame.Clock()
     self.quit = False
-    self.ultimo_spawn = self.configs.cooldown_nave_spawn*0.5
+    self.ultimo_spawn = 4000
     self.resetar()
 
   def resetar(self):
@@ -45,6 +45,7 @@ class Jogo:
     self.balas_player: Group[TiroPlayer] = Group()
     self.nuvens: Group[Nuvem] = Group()
     self.raios: Group[Raio] = Group()
+    self.explosoes: Group[Explosao] = Group()
     self.ticks = 0
 
   def run_game(self):
@@ -80,14 +81,17 @@ class Jogo:
           self.raios.update()
 
           check_colisoes(
+              self.tela, self.configs,
               self.player,
               self.naves,
               self.balas_player,
               self.balas_inimigas,
               self.nuvens,
               self.raios,
+              self.explosoes
           )
-
+          self.explosoes.update()
+          self.explosoes.draw(self.tela)
           self.player.draw()
           self.naves.draw(self.tela)
           self.balas_inimigas.draw(self.tela)

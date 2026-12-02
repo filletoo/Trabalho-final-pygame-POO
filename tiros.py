@@ -56,11 +56,11 @@ class TiroInimigo(Tiro):
 
   def __init__(self, screen: pygame.Surface, configs: Settings, inimigo):
     super().__init__(screen, configs, inimigo)
-    self.speed = inimigo.speed - configs.Tiro_spd
+    self.speed = inimigo.speed - configs.tiro_spd
     self.speedx = self.speed
 
-    self.image = pygame.image.load("images/Tiro.png").convert_alpha()
-    self.image = pygame.transform.scale(self.image, configs.tam_Tiro)
+    self.image = pygame.image.load("images/bullet.png").convert_alpha()
+    self.image = pygame.transform.scale(self.image, configs.tam_tiro)
     self.rect = self.image.get_rect()
     self.rect.centery = inimigo.rect.centery
     self.rect.right = inimigo.rect.left
