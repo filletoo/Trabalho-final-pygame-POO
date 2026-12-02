@@ -25,6 +25,8 @@ class Settings():
         self.kill = 0
         self.explosao_duracao = 2000
         self.nivel = 1
+        self.n = 1
+        self.m = 3
 
         #angulo de tiro da nave alternativa
         self.nave_angle = 30
