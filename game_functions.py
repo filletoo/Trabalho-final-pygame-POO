@@ -64,7 +64,7 @@ def check_keyup_events(evento, player: Aviao):
 def spawn_nave_wave(screen, naves: Group, ultimo_spawn, configs: Settings):
     time = pygame.time.get_ticks()
     if (time - ultimo_spawn >= configs.cooldown_nave_spawn):
-        quant = random.choice(range(1, 6))
+        quant = random.choice(range(configs.n , configs.m))
         nave_h = configs.tam_nave[1]
 
         #escolhe quant posicoes para spawnar as naves
@@ -107,6 +107,10 @@ def check_colisoes(
         nave.kill()
         explosao.son.play()
         player.pontos += 1
+        if player.pontos % 10 == 0 and player.pontos != 0:
+            player.nivel += 1
+            configs.n += 1
+            configs.m += 1
 
   # 2. Tiros inimigos acertando o player
   acertos_player = pygame.sprite.spritecollide(
