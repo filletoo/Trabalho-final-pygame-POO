@@ -10,6 +10,7 @@ class Aviao(Sprite):
         super(Aviao, self).__init__()
         self.ultimo_tiro = 0
         self.cooldown_tiro = 250
+        self.inicio_inv = 0
 
         self.screen = screen
         self.configs = configs
@@ -40,11 +41,12 @@ class Aviao(Sprite):
         self.atirando = False
         self.jogar_de_novo = False
         self.jogar = False
+        self.invencivel = False
 
     def draw(self):
         self.screen.blit(self.image, self.rect)
 
-    def mover(self):
+    def update(self):
         if self.moving_right and self.rect.right < self.screen.get_width():
             self.rect.x += self.speed
 
@@ -57,6 +59,10 @@ class Aviao(Sprite):
         if self.moving_down and self.rect.bottom < self.screen.get_height():
             self.rect.y += self.speed
 
+        time = pygame.time.get_ticks()
+        if (time - self.inicio_inv) >= self.configs.duracao_inv:
+            self.set_invencivel(False)
+
     def atirar(self, balas: Group):
         time = pygame.time.get_ticks()
         if self.atirando and (time - self.ultimo_tiro >= self.cooldown_tiro ):
@@ -64,3 +70,8 @@ class Aviao(Sprite):
             balas.add(bala)
             bala.son.play()
             self.ultimo_tiro = time
+
+    def set_invencivel(self, setar):
+        self.invencivel = setar
+        if setar:
+            self.inicio_inv = pygame.time.get_ticks()

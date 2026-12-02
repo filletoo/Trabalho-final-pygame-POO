@@ -60,7 +60,7 @@ class NaveInimiga(Sprite):
                 bala.son.play()
 
 class Nuvem(Sprite):
-    def __init__(self, screen, configs: Settings, posx, posy):
+    def __init__(self, screen, configs: Settings, cooldown_raio, posx, posy):
         super(Nuvem, self).__init__()
         self.screen = screen
         self.configs = configs
@@ -68,6 +68,8 @@ class Nuvem(Sprite):
         #configuracoes
         self.dano = configs.nuvem_dano
         self.speed = configs.nuvem_spd
+        self.cooldown_raio = cooldown_raio
+        self.ultimo_raio = pygame.time.get_ticks()
 
         #imagem
         self.image = pygame.image.load("images/nuvem.png")
@@ -83,12 +85,17 @@ class Nuvem(Sprite):
         self.screen.blit(self.image, self.rect)
 
     def update(self):
-        self.rect.x += self.speed
+        if self.rect.right < 0:
+            self.kill() #para eles nao atirar de fora da tela 
+        else:
+            self.rect.x += self.speed
 
     def jogar_raio(self, raios: Group):
-        raio = Raio(self.screen, self.configs, self)
-
-        raios.add(raio)
+        time = pygame.time.get_ticks()
+        if (time - self.ultimo_raio) >= self.cooldown_raio:
+            raio = Raio(self.screen, self.configs, self)
+            raios.add(raio)
+            self.ultimo_raio = time
 
 class Raio(Sprite):
     def __init__(self, screen, configs: Settings, dono):
@@ -99,10 +106,12 @@ class Raio(Sprite):
         #configuracoes
         self.dano = dono.dano
         self.speed = dono.speed
+        self.duracao = configs.duracao_raio
+        self.criacao = pygame.time.get_ticks()
 
         #imagem
         self.image = pygame.image.load("images/raio.png")
-        self.image = pygame.transform.scale(self.image, (configs.tam_raio, self.image.height))
+        self.image = pygame.transform.scale(self.image, (configs.tam_raio, configs.screen_height))
         self.rect = self.image.get_rect()
         
         self.screen_rect = screen.get_rect()
@@ -113,7 +122,15 @@ class Raio(Sprite):
         self.rect.top = dono.rect.bottom 
 
     def update(self):
-        self.rect.x += self.speed
+        if self.rect.right < 0:
+            self.kill() #para eles nao atirar de fora da tela 
+        else:
+            time = pygame.time.get_ticks()
+            if (time - self.criacao) >= self.duracao:
+                self.kill()
+
+            else:
+                self.rect.x += self.speed
 
     def draw(self):
         self.screen.blit(self.image, self.rect)

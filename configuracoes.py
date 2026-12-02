@@ -52,3 +52,6 @@ class Settings():
         self.dorado = (211, 175, 55)
         
         self.cooldown_nave_spawn = 5000 #ms
+        self.cooldown_nuvem_spawn = 4000
+        self.duracao_raio = 1000
+        self.duracao_inv = 4000

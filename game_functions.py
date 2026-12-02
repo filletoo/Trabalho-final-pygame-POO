@@ -3,7 +3,7 @@ from pygame.sprite import Group
 import pygame
 from player import Aviao
 from configuracoes import Settings
-from inimigos import NaveInimiga
+from inimigos import NaveInimiga, Nuvem
 import random
 from pensa_num_nome import Explosao
 
@@ -80,6 +80,20 @@ def spawn_nave_wave(screen, naves: Group, ultimo_spawn, configs: Settings):
 
     return ultimo_spawn
 
+def spawn_nuvem(screen: pygame.Surface, nuvens: Group[Nuvem], ultimo_spawn, configs: Settings):
+    time = pygame.time.get_ticks()
+    
+    if (time - ultimo_spawn >= configs.cooldown_nuvem_spawn):
+        spawnar = random.random() >= 0.4
+        if spawnar:
+            cooldown_raio = random.choice(range(500, 2001, 500))
+            nuvem = Nuvem(screen, configs, cooldown_raio, configs.screen_width, 0)
+            nuvens.add(nuvem)
+
+        ultimo_spawn = time
+        
+    return ultimo_spawn
+
 def check_colisoes(
     screen: pygame.Surface,
     configs,
@@ -120,19 +134,29 @@ def check_colisoes(
       True,  # destrói o tiro inimigo ao acertar
       collided=lambda p, bala: p.rect.colliderect(bala.hitbox),
   )
-  for bala in acertos_player:
-    player.vida -= bala.dano
-    player.son.play()    
 
-  # 3. Colisão direta de naves, nuvens ou raios contra o player
-  for nave in pygame.sprite.spritecollide(player, naves, True):
-    player.vida -= nave.dano
-    player.son.play() 
+  
 
-  for nuvem in pygame.sprite.spritecollide(player, nuvens, True):
-    player.vida -= nuvem.dano
-    player.son.play()
+  if not player.invencivel:
+    if len(acertos_player) > 0:
+        for bala in acertos_player:
+            player.vida -= bala.dano
+            player.son.play()    
+    
+        player.set_invencivel(True)
+        
+    # 3. Colisão direta de naves, nuvens ou raios contra o player
+    for nave in pygame.sprite.spritecollide(player, naves, True):
+        player.vida -= nave.dano
+        player.set_invencivel(True)
+        player.son.play() 
 
-  for raio in pygame.sprite.spritecollide(player, raios, True):
-    player.vida -= raio.dano
-    player.son.play()
+    for nuvem in pygame.sprite.spritecollide(player, nuvens, True):
+        player.vida -= nuvem.dano
+        player.set_invencivel(True)
+        player.son.play()
+
+    for raio in pygame.sprite.spritecollide(player, raios, True):
+        player.vida -= raio.dano
+        player.set_invencivel(True)
+        player.son.play()

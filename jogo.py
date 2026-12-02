@@ -1,6 +1,6 @@
 import random
 from configuracoes import Settings
-from game_functions import check_colisoes, check_eventos, spawn_nave_wave
+from game_functions import *
 from inimigos import NaveInimiga, Nuvem, Raio
 from player import Aviao
 import pygame
@@ -40,7 +40,8 @@ class Jogo:
 
     self.clk = pygame.Clock()
     self.quit = False
-    self.ultimo_spawn = 0
+    self.ultimo_spawn_nave = 0
+    self.ultimo_spawn_nuvem = 0
     self.resetar()
 
   def resetar(self):
@@ -73,13 +74,17 @@ class Jogo:
       else:    
         self.menu.son_de_fundo.stop()
         if self.player.vida > 0:
-          self.ultimo_spawn = spawn_nave_wave(self.tela, self.naves, self.ultimo_spawn, self.configs)
+          self.ultimo_spawn_nave = spawn_nave_wave(self.tela, self.naves, self.ultimo_spawn_nave, self.configs)
+          self.ultimo_spawn_nuvem = spawn_nuvem(self.tela, self.nuvens, self.ultimo_spawn_nuvem, self.configs)
 
           if self.ticks % 70 == 0:
             for nave in self.naves:
               nave.atirar(self.balas_inimigas)
 
-          self.player.mover()
+          #for nuvem in self.nuvens:
+            #nuvem.jogar_raio(self.raios)
+
+          self.player.update()
           self.player.atirar(self.balas_player)
           self.balas_player.update()
 
