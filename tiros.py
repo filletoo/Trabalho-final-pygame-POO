@@ -38,6 +38,7 @@ class TiroPlayer(Tiro):
 
     self.image = pygame.image.load("images/tiro.png").convert_alpha()
     self.image = pygame.transform.scale(self.image, configs.tam_tiro_nave)
+    self.son = pygame.mixer.Sound("sounds/tiro_player.wav")
     self.rect = self.image.get_rect()
     self.rect.midleft = player.rect.midright
 
@@ -49,6 +50,7 @@ class TiroPlayer(Tiro):
 
   def update(self):
     super().update()
+    #self.son.play()
     self.hitbox.midright = self.rect.midright
 
 
@@ -61,6 +63,7 @@ class TiroInimigo(Tiro):
 
     self.image = pygame.image.load("images/bullet.png").convert_alpha()
     self.image = pygame.transform.scale(self.image, configs.tam_tiro)
+    self.son = pygame.mixer.Sound("sounds/tiro_inimigo.wav")
     self.rect = self.image.get_rect()
     self.rect.centery = inimigo.rect.centery
     self.rect.right = inimigo.rect.left
@@ -69,4 +72,5 @@ class TiroInimigo(Tiro):
 
   def update(self):
     super().update()
+    #self.son.play()
     self.hitbox.center = self.rect.center
