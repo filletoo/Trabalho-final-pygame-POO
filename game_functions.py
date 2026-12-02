@@ -2,9 +2,16 @@ import sys
 from pygame.sprite import Group
 import pygame
 from player import Aviao
+from configuracoes import Settings
+from inimigos import NaveInimiga
+import random
 
 def check_eventos(evento, player: Aviao):
-    if evento.type == pygame.KEYDOWN:
+    check_keydown_events(evento, player)
+    check_keyup_events(evento, player)
+
+def check_keydown_events(evento, player: Aviao):
+   if evento.type == pygame.KEYDOWN:
         if evento.key == pygame.K_d:
             player.moving_right = True
             player.moving_left = False
@@ -28,12 +35,13 @@ def check_eventos(evento, player: Aviao):
             pygame.quit()
             sys.exit()
         if evento.key == pygame.K_r:
-           player.jogar_de_novo = True
+            player.jogar_de_novo = True
 
         if evento.key == pygame.K_RETURN:
-           player.jogar = True
+            player.jogar = True
 
-    if evento.type == pygame.KEYUP:
+def check_keyup_events(evento, player: Aviao):
+   if evento.type == pygame.KEYUP:
         if evento.key == pygame.K_d:
             player.moving_right = False
 
@@ -52,6 +60,23 @@ def check_eventos(evento, player: Aviao):
         if evento.key == pygame.K_r:
             player.jogar_de_novo = False
 
+def spawn_nave_wave(screen, naves: Group, ultimo_spawn, configs: Settings):
+    time = pygame.time.get_ticks()
+    if (time - ultimo_spawn >= configs.cooldown_nave_spawn):
+        quant = random.choice(range(1, 6))
+        nave_h = configs.tam_nave[1]
+
+        #escolhe quant posicoes para spawnar as naves
+        posicoes = random.choices(range(nave_h//2, configs.screen_height - nave_h//2, int(nave_h*1.3)), k=quant)
+
+        for p in posicoes:
+           tipo = random.choice(['normal', 'alt'])
+           nova_nave = NaveInimiga(screen, configs, tipo, configs.screen_width, p)
+           naves.add(nova_nave)
+
+        ultimo_spawn = time
+
+    return ultimo_spawn
 
 def check_colisoes(
     player: Aviao,

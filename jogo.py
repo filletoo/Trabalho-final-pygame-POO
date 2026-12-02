@@ -1,6 +1,6 @@
 import random
 from configuracoes import Settings
-from game_functions import check_colisoes, check_eventos
+from game_functions import check_colisoes, check_eventos, spawn_nave_wave
 from inimigos import NaveInimiga, Nuvem, Raio
 from player import Aviao
 import pygame
@@ -93,6 +93,7 @@ class Jogo:
 
     self.clk = pygame.Clock()
     self.quit = False
+    self.ultimo_spawn = self.configs.cooldown_nave_spawn*0.5
     self.resetar()
 
   def resetar(self):
@@ -105,12 +106,8 @@ class Jogo:
     self.ticks = 0
 
   def run_game(self):
-
-   
     while not self.quit: 
-      
       self.tela.blit(self.image, self.rect)
-
 
       for evento in pygame.event.get():
         if evento.type == pygame.QUIT:
@@ -125,14 +122,7 @@ class Jogo:
       else:    
 
         if self.player.vida > 0:
-          if self.ticks % 80 == 0:
-            tipo = random.choice(["normal", "alt"])
-            limite_y = self.tela.height - self.configs.tam_nave[1]
-            y = random.randint(0, limite_y)
-            nova_nave = NaveInimiga(
-                self.tela, self.configs, tipo, self.tela.width, y
-            )
-            self.naves.add(nova_nave)
+          self.ultimo_spawn = spawn_nave_wave(self.tela, self.naves, self.ultimo_spawn, self.configs)
 
           if self.ticks % 70 == 0:
             for nave in self.naves:

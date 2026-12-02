@@ -45,3 +45,4 @@ class Settings():
         self.azul_marinho = (0, 51, 102)
         self.dorado = (211, 175, 55)
         
+        self.cooldown_nave_spawn = 5000 #ms
