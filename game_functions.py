@@ -105,6 +105,7 @@ def check_colisoes(
         explosao = Explosao(screen, configs, nave.rect.x, nave.rect.top)
         explosoes.add(explosao)
         nave.kill()
+        explosao.son.play()
         player.pontos += 1
 
   # 2. Tiros inimigos acertando o player
@@ -116,13 +117,17 @@ def check_colisoes(
   )
   for bala in acertos_player:
     player.vida -= bala.dano
+    player.son.play()    
 
   # 3. Colisão direta de naves, nuvens ou raios contra o player
   for nave in pygame.sprite.spritecollide(player, naves, True):
     player.vida -= nave.dano
+    player.son.play() 
 
   for nuvem in pygame.sprite.spritecollide(player, nuvens, True):
     player.vida -= nuvem.dano
+    player.son.play()
 
   for raio in pygame.sprite.spritecollide(player, raios, True):
     player.vida -= raio.dano
+    player.son.play()
