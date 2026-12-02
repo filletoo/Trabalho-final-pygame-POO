@@ -7,7 +7,8 @@ class Menu(Sprite):
     super(Menu, self).__init__()
     self.screen = screen
     self.configs = configs
-
+    
+    self.son_de_fundo = pygame.mixer.Sound("sounds/trilha_fundo.wav")
     self.image = pygame.image.load('images/menu.jpg')
     self.image = pygame.transform.scale(self.image,  self.configs.tam_menu)
     self.rect = self.image.get_rect()
@@ -74,9 +75,10 @@ class Explosao(Sprite):
     self.rects = []
     self.ultimo_frame = pygame.time.get_ticks()
     self.frame_atual = 0
+    self.son = pygame.mixer.Sound("sounds/explosao.wav")
 
     for i in range(1, self.quant_frames + 1):
-       frame = pygame.image.load(f"images/explosoes/explosao_{i}.jpg").convert_alpha()
+       frame = pygame.image.load(f"images/explosoes/explosao_{i}.png").convert_alpha()
        frame = pygame.transform.scale(frame, configs.tam_explosao)
        self.frames.append(frame)
        self.rects.append(frame.get_rect())
@@ -104,3 +106,4 @@ class Explosao(Sprite):
 
   def draw(self):
      self.screen.blit(self.image, self.rect)
+     #self.son.play()
