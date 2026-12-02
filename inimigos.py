@@ -41,6 +41,7 @@ class NaveInimiga(Sprite):
         if self.tipo == 'normal':
             bala = TiroInimigo(self.screen, self.configs, self)
             balas.add(bala)
+            bala.son.play()
 
         elif self.tipo == 'alt':
             angulo = self.configs.nave_angle
@@ -55,6 +56,7 @@ class NaveInimiga(Sprite):
                 bala.speedx = bala.speed*math.cos(a)
                 bala.speedy = bala.speed*math.sin(a)
                 balas.add(bala)
+                bala.son.play()
 
 class Nuvem(Sprite):
     def __init__(self, screen, configs: Settings, posx, posy):
