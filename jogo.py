@@ -97,7 +97,6 @@ class Jogo:
           self.vida.exibir_vida(self.player.vida)
           self.pontos.exibir_pontos(self.player.pontos)
 
-
           self.ticks += 1
         else:
           self.tela.blit(self.texto, (270, 230))
