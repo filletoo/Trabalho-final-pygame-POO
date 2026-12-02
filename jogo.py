@@ -6,67 +6,9 @@ from player import Aviao
 import pygame
 from pygame.sprite import Group
 from tiros import TiroInimigo, TiroPlayer
-
-class Menu:
-  def __init__(self, screen: pygame.Surface, configs: Settings):
-    self.screen = screen
-    self.configs = configs
-
-    self.image = pygame.image.load('images/menu.jpg')
-    self.image = pygame.transform.scale(self.image,  self.configs.tam_menu)
-    self.rect = self.image.get_rect()
-
-  def exibir_menu(self):
-    self.screen.blit(self.image, self.rect)
-
-
-class Pontos:
-  def __init__(self, screen: pygame.Surface, configs: Settings):
-    self.screen = screen
-    self.configs = configs
-
-    self.image = pygame.image.load('images/pontos.png').convert()
-    self.image.set_colorkey((0, 0, 0))
-    self.image = pygame.transform.scale(self.image,  self.configs.tam_pontos)
-    self.rect = self.image.get_rect()
-
-    self.rect.topright = (725, 23)
-    self.fonte_vida = pygame.font.SysFont("arial", 25, bold=True)
-
-  def exibir_pontos(self, ponto: int):
-      qn_ponto = self.fonte_vida.render(f"x {ponto}", True, self.configs.vermelho)
-
-      texto_rect = qn_ponto.get_rect()
-      texto_rect.midleft = (self.rect.right + 8, self.rect.centery - 4)
-
-      self.screen.blit(self.image, self.rect)
-      self.screen.blit(qn_ponto, texto_rect)
-
-class Vida:
-    def __init__(self, screen: pygame.Surface, configs: Settings):
-        self.screen = screen
-        self.configs = configs
-
-        self.image = pygame.image.load('images/vida.png')
-        self.image = pygame.transform.scale(self.image,  self.configs.tam_vida)
-        self.rect = self.image.get_rect()
-
-        #seta a posição inicial
-        self.rect.topleft = (15,15)
-        self.fonte_vida = pygame.font.SysFont("arial", 25, bold=True)
-        
-
-    def exibir_vida(self, vida: int):
-        qn_vida = self.fonte_vida.render(f"x {vida}", True, self.configs.vermelho)
-
-        texto_rect = qn_vida.get_rect()
-        texto_rect.midleft = (self.rect.right + 8, self.rect.centery)
-
-        self.screen.blit(self.image, self.rect)
-        self.screen.blit(qn_vida, texto_rect)
+from pensa_num_nome import Menu, Pontos, Vida
 
 class Jogo:
-
   def __init__(self):
     pygame.init()
     self.configs = Settings()

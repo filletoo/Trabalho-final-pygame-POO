@@ -2,8 +2,7 @@ import pygame
 from pygame.sprite import Sprite
 from configuracoes import Settings
 
-class Bullet(Sprite):
-
+class Tiro(Sprite):
   def __init__(self, screen: pygame.Surface, configs: Settings, dono):
     super().__init__()
     self.screen = screen
@@ -30,7 +29,7 @@ class Bullet(Sprite):
       self.kill()
 
 
-class TiroPlayer(Bullet):
+class TiroPlayer(Tiro):
 
   def __init__(self, screen: pygame.Surface, configs: Settings, player):
     super().__init__(screen, configs, player)
@@ -53,15 +52,15 @@ class TiroPlayer(Bullet):
     self.hitbox.midright = self.rect.midright
 
 
-class TiroInimigo(Bullet):
+class TiroInimigo(Tiro):
 
   def __init__(self, screen: pygame.Surface, configs: Settings, inimigo):
     super().__init__(screen, configs, inimigo)
-    self.speed = inimigo.speed - configs.bullet_spd
+    self.speed = inimigo.speed - configs.Tiro_spd
     self.speedx = self.speed
 
-    self.image = pygame.image.load("images/bullet.png").convert_alpha()
-    self.image = pygame.transform.scale(self.image, configs.tam_bullet)
+    self.image = pygame.image.load("images/Tiro.png").convert_alpha()
+    self.image = pygame.transform.scale(self.image, configs.tam_Tiro)
     self.rect = self.image.get_rect()
     self.rect.centery = inimigo.rect.centery
     self.rect.right = inimigo.rect.left
