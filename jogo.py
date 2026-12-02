@@ -6,7 +6,7 @@ from player import Aviao
 import pygame
 from pygame.sprite import Group
 from tiros import TiroInimigo, TiroPlayer
-from pensa_num_nome import Menu, Pontos, Vida, Explosao
+from pensa_num_nome import Menu, Pontos, Vida, Explosao, Nivel
 
 class Jogo:
   def __init__(self):
@@ -36,6 +36,7 @@ class Jogo:
     self.vida = Vida(self.tela, self.configs)
     self.pontos = Pontos(self.tela, self.configs)
     self.menu = Menu(self.tela, self.configs)
+    self.nivel = Nivel(self.tela, self.configs)
 
     self.clk = pygame.Clock()
     self.quit = False
@@ -106,6 +107,7 @@ class Jogo:
           self.balas_player.draw(self.tela)
           self.vida.exibir_vida(self.player.vida)
           self.pontos.exibir_pontos(self.player.pontos)
+          self.nivel.exibir_nivel(self.player.nivel)
           #self.son_de_fundo.play()
 
           self.ticks += 1
