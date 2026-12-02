@@ -24,6 +24,7 @@ class Settings():
         self.nuvem_dano = 2
         self.kill = 0
         self.explosao_duracao = 2000
+        self.nivel = 1
 
         #angulo de tiro da nave alternativa
         self.nave_angle = 30
@@ -41,6 +42,7 @@ class Settings():
         self.tam_pontos = (30,30)
         self.tam_menu = (800,600)
         self.tam_explosao = (100, 100)
+        self.tam_nivel =(180,45)
 
         #cores
         self.vermelho = (255, 0, 0)
