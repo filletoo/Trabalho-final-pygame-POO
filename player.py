@@ -30,6 +30,7 @@ class Aviao(Sprite):
         self.dano = configs.player_dano
         self.speed = configs.player_spd
         self.pontos = configs.pontos
+        self.nivel = configs.nivel
 
         #flags de movimento
         self.moving_right = False
