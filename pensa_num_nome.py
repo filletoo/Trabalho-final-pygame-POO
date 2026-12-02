@@ -2,12 +2,30 @@ import pygame
 from configuracoes import Settings
 from pygame.sprite import Sprite
 
+class Nivel(Sprite):
+  def __init__(self, screen: pygame.Surface, configs: Settings):
+    super(Nivel, self).__init__()
+    self.screen = screen
+    self.configs = configs   
+
+    self.image = pygame.image.load('images/nivel.png')
+    self.image = pygame.transform.scale(self.image,  self.configs.tam_nivel)
+    self.rect = self.image.get_rect(midtop=(self.configs.screen_width // 2, 12))
+
+    self.fonte_nivel = pygame.font.SysFont("arial", 20, bold=True)
+
+  def exibir_nivel(self, nivel: int):
+     self.screen.blit(self.image, self.rect)
+     texto = self.fonte_nivel.render(f'NiVEL {nivel}', True, self.configs.azul_marinho)
+     texto_rect = texto.get_rect(center=(self.rect.centerx + 16, self.rect.centery))
+     self.screen.blit(texto, texto_rect)
+
 class Menu(Sprite):
   def __init__(self, screen: pygame.Surface, configs: Settings):
     super(Menu, self).__init__()
     self.screen = screen
     self.configs = configs
-    
+
     self.son_de_fundo = pygame.mixer.Sound("sounds/trilha_fundo.wav")
     self.son_de_fundo.set_volume(0.25)
     self.image = pygame.image.load('images/menu.jpg')
