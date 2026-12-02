@@ -57,12 +57,6 @@ class Aviao(Sprite):
         if self.moving_down and self.rect.bottom < self.screen.get_height():
             self.rect.y += self.speed
 
-    def check_colisao(self, obj):
-        if self.rect.colliderect(obj):
-           return True
-
-        return False
-
     def atirar(self, balas: Group):
         time = pygame.time.get_ticks()
         if self.atirando and (time - self.ultimo_tiro >= self.cooldown_tiro ):

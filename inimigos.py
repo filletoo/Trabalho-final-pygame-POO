@@ -51,10 +51,11 @@ class NaveInimiga(Sprite):
 
             angulos = list(range(ang_inicial, ang_final + 1, step))
             for a in angulos:
-                a *= math.pi/180
+                a_ = a*math.pi/180
                 bala = TiroInimigo(self.screen, self.configs, self)
-                bala.speedx = bala.speed*math.cos(a)
-                bala.speedy = bala.speed*math.sin(a)
+                bala.speedx = bala.speed*math.cos(a_)
+                bala.speedy = bala.speed*math.sin(a_)
+                bala.rotate(-a)
                 balas.add(bala)
                 bala.son.play()
 

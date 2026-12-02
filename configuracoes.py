@@ -23,7 +23,7 @@ class Settings():
         self.nave_dano = 1
         self.nuvem_dano = 2
         self.kill = 0
-        self.explosao_duracao = 2000
+        self.explosao_duracao = 500
         self.nivel = 1
         self.n = 1
         self.m = 3
@@ -34,9 +34,9 @@ class Settings():
 
         #tamanhos (largura, altura)
         self.tam_player = (150, 50)
-        self.tam_tiro = (35, 35)
-        self.tam_nave = (170, 70)
         self.tam_tiro_nave = (25, 15)
+        self.tam_nave = (170, 70)
+        self.tam_tiro_player = (25, 15)
         self.tam_nuvem = (100, 70)
         self.tam_raio = 50 #só a largura
         self.tam_fum = (800,600)

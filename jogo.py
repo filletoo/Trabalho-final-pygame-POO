@@ -40,7 +40,7 @@ class Jogo:
 
     self.clk = pygame.Clock()
     self.quit = False
-    self.ultimo_spawn = 4000
+    self.ultimo_spawn = 0
     self.resetar()
 
   def resetar(self):
@@ -53,6 +53,8 @@ class Jogo:
     self.explosoes: Group[Explosao] = Group()
     self.ticks = 0
     self.tocar_game_over = True
+    self.ultimo_spawn = 0
+    self.configs = Settings()
 
   def run_game(self):
     while not self.quit: 
@@ -63,14 +65,13 @@ class Jogo:
           self.quit = True
           break
 
-        if evento.type == pygame.KEYDOWN or evento.type == pygame.KEYUP:
-          check_eventos(evento, self.player)
+        check_eventos(evento, self.player)
 
       if self.player.jogar is False :
           self.menu.exibir_menu()
           self.menu.son_de_fundo.play()
       else:    
-        
+        self.menu.son_de_fundo.stop()
         if self.player.vida > 0:
           self.ultimo_spawn = spawn_nave_wave(self.tela, self.naves, self.ultimo_spawn, self.configs)
 

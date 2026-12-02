@@ -99,15 +99,13 @@ class Explosao(Sprite):
     for i in range(1, self.quant_frames + 1):
        frame = pygame.image.load(f"images/explosoes/explosao_{i}.png").convert_alpha()
        frame = pygame.transform.scale(frame, configs.tam_explosao)
+       rect = frame.get_rect()
+       rect.x, rect.y = posx, posy
        self.frames.append(frame)
-       self.rects.append(frame.get_rect())
+       self.rects.append(rect)
 
     self.image = self.frames[0]
-    self.rect = self.image.get_rect()
-
-    #posicao inicial
-    self.rect.x = posx
-    self.rect.y = posy
+    self.rect = self.rects[0]
 
   def update(self):
      time = pygame.time.get_ticks()
@@ -117,10 +115,8 @@ class Explosao(Sprite):
 
      elif (time - self.ultimo_frame) >= intervalo:
         self.image = self.frames[self.frame_atual]
+        self.rect = self.rects[self.frame_atual]
         self.frame_atual += 1
-        posx, posy = self.rect.x, self.rect.y
-        self.rect = self.image.get_rect()
-        self.rect.x, self.rect.y = posx, posy
         self.ultimo_frame = time
 
   def draw(self):

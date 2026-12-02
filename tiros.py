@@ -37,7 +37,7 @@ class TiroPlayer(Tiro):
     self.speedx = self.speed
 
     self.image = pygame.image.load("images/tiro.png").convert_alpha()
-    self.image = pygame.transform.scale(self.image, configs.tam_tiro_nave)
+    self.image = pygame.transform.scale(self.image, configs.tam_tiro_player)
     self.son = pygame.mixer.Sound("sounds/tiro_player.wav")
     self.rect = self.image.get_rect()
     self.rect.midleft = player.rect.midright
@@ -60,9 +60,11 @@ class TiroInimigo(Tiro):
     super().__init__(screen, configs, inimigo)
     self.speed = inimigo.speed - configs.tiro_spd
     self.speedx = self.speed
+    self.speedy = 0
 
     self.image = pygame.image.load("images/bullet.png").convert_alpha()
-    self.image = pygame.transform.scale(self.image, configs.tam_tiro)
+    self.image = pygame.transform.scale(self.image, configs.tam_tiro_nave)
+    
     self.son = pygame.mixer.Sound("sounds/tiro_inimigo.wav")
     self.rect = self.image.get_rect()
     self.rect.centery = inimigo.rect.centery
@@ -74,3 +76,7 @@ class TiroInimigo(Tiro):
     super().update()
     #self.son.play()
     self.hitbox.center = self.rect.center
+
+  def rotate(self, angulo):
+    self.image = pygame.transform.rotate(self.image, angulo)
+    

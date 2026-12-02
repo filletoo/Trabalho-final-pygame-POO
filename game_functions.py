@@ -7,59 +7,59 @@ from inimigos import NaveInimiga
 import random
 from pensa_num_nome import Explosao
 
-def check_eventos(evento, player: Aviao):
-    check_keydown_events(evento, player)
-    check_keyup_events(evento, player)
+def check_eventos(evento: pygame.Event, player: Aviao):
+    if evento.type == pygame.KEYDOWN:
+        check_keydown_events(evento, player)
+    elif evento.type == pygame.KEYUP:
+        check_keyup_events(evento, player)
 
 def check_keydown_events(evento, player: Aviao):
-   if evento.type == pygame.KEYDOWN:
-        if evento.key == pygame.K_d:
-            player.moving_right = True
-            player.moving_left = False
+    if evento.key == pygame.K_d:
+        player.moving_right = True
+        player.moving_left = False
 
-        if evento.key == pygame.K_a:
-            player.moving_left = True
-            player.moving_right = False
+    if evento.key == pygame.K_a:
+        player.moving_left = True
+        player.moving_right = False
 
-        if evento.key == pygame.K_w:
-            player.moving_up = True
-            player.moving_down = False
-        
-        if evento.key == pygame.K_s:
-            player.moving_down = True
-            player.moving_up = False
+    if evento.key == pygame.K_w:
+        player.moving_up = True
+        player.moving_down = False
+    
+    if evento.key == pygame.K_s:
+        player.moving_down = True
+        player.moving_up = False
 
-        if evento.key == pygame.K_SPACE:
-            player.atirando = True
+    if evento.key == pygame.K_SPACE:
+        player.atirando = True
 
-        if evento.key == pygame.K_q or evento.key == pygame.K_ESCAPE:
-            pygame.quit()
-            sys.exit()
-        if evento.key == pygame.K_r:
-            player.jogar_de_novo = True
+    if evento.key == pygame.K_q or evento.key == pygame.K_ESCAPE:
+        pygame.quit()
+        sys.exit()
+    if evento.key == pygame.K_r:
+        player.jogar_de_novo = True
 
-        if evento.key == pygame.K_RETURN:
-            player.jogar = True
+    if evento.key == pygame.K_RETURN:
+        player.jogar = True
 
 def check_keyup_events(evento, player: Aviao):
-   if evento.type == pygame.KEYUP:
-        if evento.key == pygame.K_d:
-            player.moving_right = False
+    if evento.key == pygame.K_d:
+        player.moving_right = False
 
-        if evento.key == pygame.K_a:
-            player.moving_left = False
+    if evento.key == pygame.K_a:
+        player.moving_left = False
 
-        if evento.key == pygame.K_w:
-            player.moving_up = False
-        
-        if evento.key == pygame.K_s:
-            player.moving_down = False
+    if evento.key == pygame.K_w:
+        player.moving_up = False
+    
+    if evento.key == pygame.K_s:
+        player.moving_down = False
 
-        if evento.key == pygame.K_SPACE:
-            player.atirando = False
+    if evento.key == pygame.K_SPACE:
+        player.atirando = False
 
-        if evento.key == pygame.K_r:
-            player.jogar_de_novo = False
+    if evento.key == pygame.K_r:
+        player.jogar_de_novo = False
 
 def spawn_nave_wave(screen, naves: Group, ultimo_spawn, configs: Settings):
     time = pygame.time.get_ticks()
@@ -71,7 +71,8 @@ def spawn_nave_wave(screen, naves: Group, ultimo_spawn, configs: Settings):
         posicoes = random.choices(range(nave_h//2, configs.screen_height - nave_h//2, int(nave_h*1.3)), k=quant)
 
         for p in posicoes:
-           tipo = random.choice(['normal', 'alt'])
+           #dobro de chance de spawnar uma normal
+           tipo = random.choices(['normal', 'alt'], [2, 1], k=1)[0]
            nova_nave = NaveInimiga(screen, configs, tipo, configs.screen_width, p)
            naves.add(nova_nave)
 
