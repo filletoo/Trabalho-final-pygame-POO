@@ -79,4 +79,6 @@ class TiroInimigo(Tiro):
 
   def rotate(self, angulo):
     self.image = pygame.transform.rotate(self.image, angulo)
+    self.rect = self.image.get_rect()
+    self.hitbox = self.rect.copy()
     
