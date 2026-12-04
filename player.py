@@ -71,6 +71,11 @@ class Aviao(Sprite):
             bala.son.play()
             self.ultimo_tiro = time
 
+    def danificar(self, dano):
+        if not self.invencivel:
+            self.vida -= dano
+            self.set_invencivel(True)
+
     def set_invencivel(self, setar):
         self.invencivel = setar
         if setar:

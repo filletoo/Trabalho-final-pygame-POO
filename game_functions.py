@@ -115,7 +115,7 @@ def check_colisoes(
   )
   for bala, naves_atingidas in acertos_naves.items():
     for nave in naves_atingidas:
-      nave.vida -= bala.dano
+      nave.danificar(bala.dano)
       if nave.vida <= 0:
         explosao = Explosao(screen, configs, nave.rect.x, nave.rect.top)
         explosoes.add(explosao)
@@ -140,23 +140,22 @@ def check_colisoes(
   if not player.invencivel:
     if len(acertos_player) > 0:
         for bala in acertos_player:
-            player.vida -= bala.dano
+            player.danificar(bala.dano)
             player.son.play()    
     
-        player.set_invencivel(True)
         
     # 3. Colisão direta de naves, nuvens ou raios contra o player
     for nave in pygame.sprite.spritecollide(player, naves, True):
         player.vida -= nave.dano
-        player.set_invencivel(True)
+        player.danificar(bala.dano)
         player.son.play() 
 
     for nuvem in pygame.sprite.spritecollide(player, nuvens, True):
         player.vida -= nuvem.dano
-        player.set_invencivel(True)
+        player.danificar(bala.dano)
         player.son.play()
 
     for raio in pygame.sprite.spritecollide(player, raios, True):
         player.vida -= raio.dano
-        player.set_invencivel(True)
+        player.danificar(bala.dano)
         player.son.play()

@@ -19,7 +19,7 @@ class NaveInimiga(Sprite):
         self.speed = configs.nave_spd
 
         #imagem
-        self.image = pygame.image.load("images/nave.png")
+        self.image = pygame.image.load("images/nave.png").convert_alpha()
         self.image = pygame.transform.scale(self.image, configs.tam_nave)
         self.rect = self.image.get_rect()
         self.screen_rect = screen.get_rect()
@@ -58,6 +58,9 @@ class NaveInimiga(Sprite):
                 bala.rotate(-a)
                 balas.add(bala)
                 bala.son.play()
+
+    def danificar(self, dano):
+        self.vida -= dano
 
 class Nuvem(Sprite):
     def __init__(self, screen, configs: Settings, cooldown_raio, posx, posy):
