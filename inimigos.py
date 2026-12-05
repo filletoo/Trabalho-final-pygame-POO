@@ -21,17 +21,25 @@ class NaveInimiga(Sprite):
         #imagem
         self.image = pygame.image.load("images/nave.png").convert_alpha()
         self.image = pygame.transform.scale(self.image, configs.tam_nave)
+        self.imagem_original = self.image.copy()
+        self.filtro_dano = pygame.Surface(self.image.get_size(), pygame.SRCALPHA)
+        self.filtro_dano.fill((255, 90, 90, 255))
         self.rect = self.image.get_rect()
         self.screen_rect = screen.get_rect()
     
-
         #posicao inicial
         self.rect.x = posx
         self.rect.y = posy
+        self.danificado = True
 
     def draw(self):
-        self.screen.blit(self.image, self.rect)
-
+        if self.danificado:
+            self.image = self.imagem_original.copy()
+            self.image.blit(self.filtro_dano, (0, 0), special_flags=pygame.BLEND_RGBA_MULT)
+            self.screen.blit(self.image, self.rect)
+        else:
+            self.screen.blit(self.imagem_original, self.rect)
+        
     def update(self):
         self.rect.x += self.speed
         if self.rect.right < 0:
@@ -41,7 +49,6 @@ class NaveInimiga(Sprite):
         if self.tipo == 'normal':
             bala = TiroInimigo(self.screen, self.configs, self)
             balas.add(bala)
-            bala.son.play()
 
         elif self.tipo == 'alt':
             angulo = self.configs.nave_angle
@@ -57,7 +64,8 @@ class NaveInimiga(Sprite):
                 bala.speedy = bala.speed*math.sin(a_)
                 bala.rotate(-a)
                 balas.add(bala)
-                bala.son.play()
+                
+        bala.son.play()
 
     def danificar(self, dano):
         self.vida -= dano
