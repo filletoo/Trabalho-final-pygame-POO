@@ -110,13 +110,13 @@ class Explosao(Sprite):
   def update(self):
      time = pygame.time.get_ticks()
      intervalo = self.configs.explosao_duracao / self.quant_frames
-     if self.frame_atual > self.quant_frames - 1:
+     if self.frame_atual > self.quant_frames - 2:
         self.kill()
 
      elif (time - self.ultimo_frame) >= intervalo:
+        self.frame_atual += 1
         self.image = self.frames[self.frame_atual]
         self.rect = self.rects[self.frame_atual]
-        self.frame_atual += 1
         self.ultimo_frame = time
 
   def draw(self):
