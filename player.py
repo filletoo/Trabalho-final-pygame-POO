@@ -42,27 +42,42 @@ class Aviao(Sprite):
         self.jogar_de_novo = False
         self.jogar = False
         self.invencivel = False
+        self.visivel = True
+        self.tempo_ultimo_pisca = 0
 
     def draw(self):
-        self.screen.blit(self.image, self.rect)
+        if self.visivel:
+            self.screen.blit(self.image, self.rect)
 
     def update(self):
+        fator = 1
+        diagonais = (self.moving_right and self.moving_up,
+                     self.moving_up and self.moving_left,
+                     self.moving_left and self.moving_down,
+                     self.moving_down and self.moving_right)
+
+        if any(diagonais): fator = sqrt(2)
+        
         if self.moving_right and self.rect.right < self.screen.get_width():
-            self.rect.x += self.speed
+            self.rect.x += self.speed/fator
 
         if self.moving_left and self.rect.left > 0:
-            self.rect.x -= self.speed
+            self.rect.x -= self.speed/fator
 
         if self.moving_up and self.rect.top > 0:
-            self.rect.y -= self.speed
+            self.rect.y -= self.speed/fator
 
         if self.moving_down and self.rect.bottom < self.screen.get_height():
-            self.rect.y += self.speed
+            self.rect.y += self.speed/fator
 
         time = pygame.time.get_ticks()
         if (time - self.inicio_inv) >= self.configs.duracao_inv:
             self.set_invencivel(False)
 
+        if (time - self.tempo_ultimo_pisca) >= 200 and self.invencivel:
+            self.visivel = not self.visivel
+            self.tempo_ultimo_pisca = time
+        
     def atirar(self, balas: Group):
         time = pygame.time.get_ticks()
         if self.atirando and (time - self.ultimo_tiro >= self.cooldown_tiro ):
@@ -80,3 +95,5 @@ class Aviao(Sprite):
         self.invencivel = setar
         if setar:
             self.inicio_inv = pygame.time.get_ticks()
+        else:
+            self.visivel = True

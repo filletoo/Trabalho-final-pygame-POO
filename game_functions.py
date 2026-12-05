@@ -146,16 +146,13 @@ def check_colisoes(
         
     # 3. Colisão direta de naves, nuvens ou raios contra o player
     for nave in pygame.sprite.spritecollide(player, naves, True):
-        player.vida -= nave.dano
-        player.danificar(bala.dano)
+        player.danificar(nave.dano)
         player.son.play() 
 
     for nuvem in pygame.sprite.spritecollide(player, nuvens, True):
-        player.vida -= nuvem.dano
-        player.danificar(bala.dano)
+        player.danificar(nave.dano)
         player.son.play()
 
     for raio in pygame.sprite.spritecollide(player, raios, True):
-        player.vida -= raio.dano
-        player.danificar(bala.dano)
+        player.danificar(nave.dano)
         player.son.play()
