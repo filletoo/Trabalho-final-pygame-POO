@@ -13,6 +13,7 @@ class Settings():
         self.nuvem_spd = -5
         self.tiro_spd = 5
         self.nave_tiro = 12.0
+        self.powerup_spd = -3
 
         #vidas e danos
         self.player_vida = 5
@@ -45,6 +46,7 @@ class Settings():
         self.tam_menu = (800,600)
         self.tam_explosao = (100, 100)
         self.tam_nivel =(180,45)
+        self.tam_powerup = (38, 38)
 
         #cores
         self.vermelho = (255, 0, 0)
