@@ -11,8 +11,8 @@ class Settings():
         self.player_spd = 10
         self.nave_spd = -3
         self.nuvem_spd = -5
-        self.tiro_spd = 5
-        self.nave_tiro = 12.0
+        self.tiro_player_spd = 12
+        self.tiro_nave_spd = 5
         self.powerup_spd = -3
 
         #vidas e danos

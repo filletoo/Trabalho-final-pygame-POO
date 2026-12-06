@@ -30,10 +30,10 @@ class Tiro(Sprite):
 
 
 class TiroPlayer(Tiro):
-
+  
   def __init__(self, screen: pygame.Surface, configs: Settings, player):
     super().__init__(screen, configs, player)
-    self.speed = configs.nave_tiro
+    self.speed = configs.tiro_player_spd
     self.speedx = self.speed
 
     self.image = pygame.image.load("images/tiro.png").convert_alpha()
@@ -58,7 +58,7 @@ class TiroInimigo(Tiro):
 
   def __init__(self, screen: pygame.Surface, configs: Settings, inimigo):
     super().__init__(screen, configs, inimigo)
-    self.speed = inimigo.speed - configs.tiro_spd
+    self.speed = inimigo.speed - configs.tiro_nave_spd
     self.speedx = self.speed
     self.speedy = 0
 
@@ -79,6 +79,6 @@ class TiroInimigo(Tiro):
 
   def rotate(self, angulo):
     self.image = pygame.transform.rotate(self.image, angulo)
-    #self.rect = self.image.get_rect()
-    #self.hitbox = self.rect.copy()
+    self.rect = self.image.get_rect(x=self.rect.x, y=self.rect.y)
+    self.hitbox = self.rect.copy()
     

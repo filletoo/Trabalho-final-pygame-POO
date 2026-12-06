@@ -5,7 +5,7 @@ from player import Aviao
 from configuracoes import Settings
 from inimigos import NaveInimiga, Nuvem
 import random
-from pensa_num_nome import Explosao
+from pensa_num_nome import Explosao, Powerup
 
 def check_eventos(evento: pygame.Event, player: Aviao):
     if evento.type == pygame.KEYDOWN:
@@ -84,10 +84,11 @@ def spawn_nuvem(screen: pygame.Surface, nuvens: Group[Nuvem], ultimo_spawn, conf
     time = pygame.time.get_ticks()
     
     if (time - ultimo_spawn >= configs.cooldown_nuvem_spawn):
-        spawnar = random.random() >= 0.4
+        #spawnar = random.random() >= 0.4
+        spawnar = True
         if spawnar:
-            cooldown_raio = random.choice(range(500, 2001, 500))
-            nuvem = Nuvem(screen, configs, cooldown_raio, configs.screen_width, 0)
+            pos_powerup = random.choice(range(10, screen.get_width()))
+            nuvem = Nuvem(screen, configs, pos_powerup, configs.screen_width, 0)
             nuvens.add(nuvem)
 
         ultimo_spawn = time
@@ -101,8 +102,7 @@ def check_colisoes(
     naves: Group[NaveInimiga],
     balas_player: Group,
     balas_inimigas: Group,
-    nuvens: Group,
-    raios: Group,
+    powerups: Group[Powerup],
     explosoes: Group
 ):
   # 1. Tiros do player acertando naves inimigas (usa a hitbox na ponta do tiro)
@@ -149,10 +149,6 @@ def check_colisoes(
         player.danificar(nave.dano)
         player.son.play() 
 
-    for nuvem in pygame.sprite.spritecollide(player, nuvens, True):
-        player.danificar(nave.dano)
-        player.son.play()
-
-    for raio in pygame.sprite.spritecollide(player, raios, True):
-        player.danificar(nave.dano)
-        player.son.play()
+  for powerup in pygame.sprite.spritecollide(player, powerups, True):
+      powerup.aplicar(player, naves, balas_inimigas, explosoes)
+        

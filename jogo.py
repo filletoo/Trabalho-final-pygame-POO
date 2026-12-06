@@ -1,12 +1,12 @@
 import random
 from configuracoes import Settings
 from game_functions import *
-from inimigos import NaveInimiga, Nuvem, Raio
+from inimigos import NaveInimiga, Nuvem
 from player import Aviao
 import pygame
 from pygame.sprite import Group
 from tiros import TiroInimigo, TiroPlayer
-from pensa_num_nome import Menu, Pontos, Vida, Explosao, Nivel
+from pensa_num_nome import Menu, Pontos, Vida, Explosao, Nivel, Powerup
 
 class Jogo:
   def __init__(self):
@@ -50,8 +50,8 @@ class Jogo:
     self.balas_inimigas: Group[TiroInimigo] = Group()
     self.balas_player: Group[TiroPlayer] = Group()
     self.nuvens: Group[Nuvem] = Group()
-    self.raios: Group[Raio] = Group()
     self.explosoes: Group[Explosao] = Group()
+    self.powerups: Group[Powerup] = Group()
     self.ticks = 0
     self.tocar_game_over = True
     self.ultimo_spawn = 0
@@ -76,13 +76,15 @@ class Jogo:
         if self.player.vida > 0:
           self.ultimo_spawn_nave = spawn_nave_wave(self.tela, self.naves, self.ultimo_spawn_nave, self.configs)
           self.ultimo_spawn_nuvem = spawn_nuvem(self.tela, self.nuvens, self.ultimo_spawn_nuvem, self.configs)
-
+            
           if self.ticks % 70 == 0:
             for nave in self.naves:
               nave.atirar(self.balas_inimigas)
+              print(self.configs.tam_tiro_player)
 
-          #for nuvem in self.nuvens:
-            #nuvem.jogar_raio(self.raios)
+          self.nuvens.update()
+          for nuvem in self.nuvens:
+            nuvem.jogar_powerup(self.powerups)
 
           self.player.update()
           self.player.atirar(self.balas_player)
@@ -90,8 +92,7 @@ class Jogo:
 
           self.naves.update()
           self.balas_inimigas.update()
-          self.nuvens.update()
-          self.raios.update()
+          
 
           check_colisoes(
               self.tela, self.configs,
@@ -99,17 +100,17 @@ class Jogo:
               self.naves,
               self.balas_player,
               self.balas_inimigas,
-              self.nuvens,
-              self.raios,
+              self.powerups,
               self.explosoes
           )
+          self.powerups.update()
           self.explosoes.update()
           self.explosoes.draw(self.tela)
           self.player.draw()
+          self.powerups.draw(self.tela)
           self.naves.draw(self.tela)
           self.balas_inimigas.draw(self.tela)
           self.nuvens.draw(self.tela)
-          self.raios.draw(self.tela)
           self.balas_player.draw(self.tela)
           self.vida.exibir_vida(self.player.vida)
           self.pontos.exibir_pontos(self.player.pontos)

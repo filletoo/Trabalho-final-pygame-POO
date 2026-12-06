@@ -2,7 +2,9 @@ import pygame
 from pygame.sprite import Sprite, Group
 from configuracoes import Settings
 from tiros import TiroInimigo
+from pensa_num_nome import Powerup
 import math
+import random
 
 class NaveInimiga(Sprite):
     def __init__(self, screen, configs: Settings, tipo, posx, posy):
@@ -21,9 +23,9 @@ class NaveInimiga(Sprite):
         #imagem
         self.image = pygame.image.load("images/nave.png").convert_alpha()
         self.image = pygame.transform.scale(self.image, configs.tam_nave)
-        self.imagem_original = self.image.copy()
-        self.filtro_dano = pygame.Surface(self.image.get_size(), pygame.SRCALPHA)
-        self.filtro_dano.fill((255, 90, 90, 255))
+        #self.imagem_original = self.image.copy()
+        #self.filtro_dano = pygame.Surface(self.image.get_size(), pygame.SRCALPHA)
+        #self.filtro_dano.fill((255, 90, 90, 255))
         self.rect = self.image.get_rect()
         self.screen_rect = screen.get_rect()
     
@@ -34,11 +36,9 @@ class NaveInimiga(Sprite):
 
     def draw(self):
         if self.danificado:
-            self.image = self.imagem_original.copy()
-            self.image.blit(self.filtro_dano, (0, 0), special_flags=pygame.BLEND_RGBA_MULT)
+            #self.image = self.imagem_original.copy()
+            #self.image.blit(self.filtro_dano, (0, 0), special_flags=pygame.BLEND_RGBA_MULT)
             self.screen.blit(self.image, self.rect)
-        else:
-            self.screen.blit(self.imagem_original, self.rect)
         
     def update(self):
         self.rect.x += self.speed
@@ -71,7 +71,16 @@ class NaveInimiga(Sprite):
         self.vida -= dano
 
 class Nuvem(Sprite):
-    def __init__(self, screen, configs: Settings, cooldown_raio, posx, posy):
+    TIPO_POWERUPS = [
+                    "dano",
+                    "explosao",
+                    "invencibilidade",
+                    "aumento_tiro",
+                    "velocidade_tiro",
+                    "vida_extra",
+                ]
+    
+    def __init__(self, screen, configs: Settings, pos_powerup, posx, posy):
         super(Nuvem, self).__init__()
         self.screen = screen
         self.configs = configs
@@ -79,8 +88,8 @@ class Nuvem(Sprite):
         #configuracoes
         self.dano = configs.nuvem_dano
         self.speed = configs.nuvem_spd
-        self.cooldown_raio = cooldown_raio
-        self.ultimo_raio = pygame.time.get_ticks()
+        self.pos_powerup = pos_powerup
+        self.ja_jogou = False
 
         #imagem
         self.image = pygame.image.load("images/nuvem.png")
@@ -101,49 +110,9 @@ class Nuvem(Sprite):
         else:
             self.rect.x += self.speed
 
-    def jogar_raio(self, raios: Group):
-        time = pygame.time.get_ticks()
-        if (time - self.ultimo_raio) >= self.cooldown_raio:
-            raio = Raio(self.screen, self.configs, self)
-            raios.add(raio)
-            self.ultimo_raio = time
-
-class Raio(Sprite):
-    def __init__(self, screen, configs: Settings, dono):
-        super(Raio, self).__init__()
-        self.screen = screen
-        self.configs = configs
-
-        #configuracoes
-        self.dano = dono.dano
-        self.speed = dono.speed
-        self.duracao = configs.duracao_raio
-        self.criacao = pygame.time.get_ticks()
-
-        #imagem
-        self.image = pygame.image.load("images/raio.png")
-        self.image = pygame.transform.scale(self.image, (configs.tam_raio, configs.screen_height))
-        self.rect = self.image.get_rect()
-        
-        self.screen_rect = screen.get_rect()
-        #self.rect.height = self.screen_rect.h - self.rect.y
-
-        #posicao inicial
-        self.rect.centerx = dono.rect.centerx - 30
-        self.rect.top = dono.rect.bottom 
-
-    def update(self):
-        if self.rect.right < 0:
-            self.kill() #para eles nao atirar de fora da tela 
-        else:
-            time = pygame.time.get_ticks()
-            if (time - self.criacao) >= self.duracao:
-                self.kill()
-
-            else:
-                self.rect.x += self.speed
-
-    def draw(self):
-        self.screen.blit(self.image, self.rect)
-
-
+    def jogar_powerup(self, powerups: Group):
+        if not self.ja_jogou and self.rect.centerx <= self.pos_powerup:
+            tipo = random.choice(Nuvem.TIPO_POWERUPS)
+            powerup = Powerup(self.screen, self.configs, self, tipo)
+            powerups.add(powerup)
+            self.ja_jogou = True
