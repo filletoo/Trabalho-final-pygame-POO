@@ -1,3 +1,4 @@
+import pygame
 
 class Settings():
     def __init__(self):
@@ -46,14 +47,17 @@ class Settings():
         self.tam_explosao = (100, 100)
         self.tam_nivel =(180,45)
         self.tam_powerup = (38, 38)
-
+        self.tam_botao = (200, 100)
         #cores
         self.vermelho = (255, 0, 0)
         self.azul_marinho = (0, 51, 102)
         self.dorado = (211, 175, 55)
         
         self.cooldown_nave_spawn = 5000 #ms
+        self.cooldown_tiro_naves = 4000 #ms
         self.cooldown_nuvem_spawn = 4000
         self.duracao_raio = 1000
         self.duracao_inv = 4000
         self.duracao_powerup = 6000
+
+        self.imagem_tiros_naves = pygame.image.load("images/bullet.png").convert_alpha()

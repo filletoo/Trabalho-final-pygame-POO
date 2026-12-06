@@ -1,6 +1,8 @@
 import pygame
 from configuracoes import Settings
-from pygame.sprite import Sprite
+from pygame.sprite import Sprite, Group
+from butoes import Button
+
 import random
 
 class Powerup(Sprite):
@@ -116,12 +118,20 @@ class Menu(Sprite):
 
     self.son_de_fundo = pygame.mixer.Sound("sounds/trilha_fundo.wav")
     self.son_de_fundo.set_volume(0.25)
-    self.image = pygame.image.load('images/menu.jpg')
-    self.image = pygame.transform.scale(self.image,  self.configs.tam_menu)
-    self.rect = self.image.get_rect()
+    self.prep_botoes()
 
   def exibir_menu(self):
-    self.screen.blit(self.image, self.rect)
+    self.botoes.draw(self.screen)
+
+  def prep_botoes(self):
+        self.botoes = Group()
+        botao_jogar = Button(self.configs, self.screen, 
+                             "images/botao_jogar.jpg", "botao_jogar", -(self.configs.tam_botao[1]//2 + 10))
+        botao_sair = Button(self.configs, self.screen, 
+                            "images/botao_sair.jpg", "botao_sair", self.configs.tam_botao[1]//2 + 10)
+
+        self.botoes.add(botao_jogar, botao_sair)
+
 
 class Pontos(Sprite):
   def __init__(self, screen: pygame.Surface, configs: Settings):

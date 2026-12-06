@@ -62,7 +62,7 @@ class TiroInimigo(Tiro):
     self.speedx = self.speed
     self.speedy = 0
 
-    self.image = pygame.image.load("images/bullet.png").convert_alpha()
+    self.image = configs.imagem_tiros_naves.copy()
     self.image = pygame.transform.scale(self.image, configs.tam_tiro_nave)
     
     self.son = pygame.mixer.Sound("sounds/tiro_inimigo.wav")

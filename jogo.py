@@ -11,11 +11,11 @@ from pensa_num_nome import Menu, Pontos, Vida, Explosao, Nivel, Powerup, Fundo
 class Jogo:
   def __init__(self):
     pygame.init()
-    self.configs = Settings()
+    
     self.tela = pygame.display.set_mode(
-        (self.configs.screen_width, self.configs.screen_height)
+        (800, 600)
     )
-
+    self.configs = Settings()
     self.fonte = pygame.font.SysFont("arial", 48, bold=True)
     self.fonte_ins = pygame.font.SysFont("arial", 25, bold=True)
     self.texto = self.fonte.render("Game Over!", True, self.configs.vermelho)
@@ -55,14 +55,13 @@ class Jogo:
     self.nuvens: Group[Nuvem] = Group()
     self.explosoes: Group[Explosao] = Group()
     self.powerups: Group[Powerup] = Group()
-    self.ticks = 0
+    self.ultimo_tiro_naves = 0
     self.tocar_game_over = True
     self.ultimo_spawn_nave = 0
     self.ultimo_spawn_nuvem = 0
 
   def run_game(self):
-    while not self.quit: 
-      self.fundos.update()
+    while not self.quit:
       self.fundos.draw(self.tela)
 
       for evento in pygame.event.get():
@@ -70,16 +69,16 @@ class Jogo:
           self.quit = True
           break
 
-        check_eventos(evento, self.player)
+        check_eventos(evento, self)
 
       if self.player.jogar is False :
           self.exibir_menu()
 
-      else:    
+      else: 
         self.menu.son_de_fundo.stop()
         if self.player.vida > 0:
+          self.fundos.update()   
           self.update_jogo()
-          self.ticks += 1
 
         else:
           self.gameover()
@@ -88,17 +87,22 @@ class Jogo:
       self.clk.tick(40)
 
   def update_jogo(self):
+    time = pygame.time.get_ticks()
+
     self.ultimo_spawn_nave = spawn_nave_wave(self.tela, self.naves, self.ultimo_spawn_nave, self.configs)
     self.ultimo_spawn_nuvem = spawn_nuvem(self.tela, self.nuvens, self.ultimo_spawn_nuvem, self.configs)
       
-    if self.ticks % 70 == 0:
+    if (time - self.ultimo_tiro_naves) >= self.configs.cooldown_tiro_naves:
       for nave in self.naves:
         nave.atirar(self.balas_inimigas)
+
+      self.ultimo_tiro_naves = time
 
     for nuvem in self.nuvens:
       nuvem.jogar_powerup(self.powerups)
 
     self.player.atirar(self.balas_player)
+
     check_colisoes(
             self.tela, self.configs,
             self.player,
