@@ -9,8 +9,16 @@ class Aviao(Sprite):
     def __init__(self, screen: pygame.Surface, configs: Settings):
         super(Aviao, self).__init__()
         self.ultimo_tiro = 0
-        self.cooldown_tiro = 250
+        self.cooldown_base = 250
+        self.cooldown_tiro = self.cooldown_base
         self.inicio_inv = 0
+
+
+        #powerups
+        #self.fim_inv = 0
+        self.fim_dano = 0
+        self.fim_aumento_tiro = 0
+        self.fim_velocidade_tiro = 0        
 
         self.screen = screen
         self.configs = configs
@@ -32,6 +40,8 @@ class Aviao(Sprite):
         self.speed = configs.player_spd
         self.pontos = configs.pontos
         self.nivel = configs.nivel
+        self.nivel_tiro = 1
+        self.velocidade_tiro = configs.tiro_nave_spd
 
         #flags de movimento
         self.moving_right = False
@@ -71,8 +81,24 @@ class Aviao(Sprite):
             self.rect.y += self.speed/fator
 
         time = pygame.time.get_ticks()
+
         if (time - self.inicio_inv) >= self.configs.duracao_inv:
             self.set_invencivel(False)
+
+        if self.fim_dano and time >= self.fim_dano:
+            self.dano = self.configs.player_dano
+            self.fim_dano = 0
+
+        
+        if self.fim_aumento_tiro and time >= self.fim_aumento_tiro:
+            self.nivel_tiro = 1
+            self.fim_aumento_tiro = 0
+
+       
+        if self.fim_velocidade_tiro and time >= self.fim_velocidade_tiro:
+            self.velocidade_tiro = self.configs.tiro_player_spd
+            self.cooldown_tiro = self.cooldown_base
+            self.fim_velocidade_tiro = 0
 
         if (time - self.tempo_ultimo_pisca) >= 200 and self.invencivel:
             self.visivel = not self.visivel
@@ -80,10 +106,22 @@ class Aviao(Sprite):
         
     def atirar(self, balas: Group):
         time = pygame.time.get_ticks()
-        if self.atirando and (time - self.ultimo_tiro >= self.cooldown_tiro ):
-            bala = TiroPlayer(self.screen, self.configs, self)
-            balas.add(bala)
-            bala.son.play()
+        if self.atirando and (time - self.ultimo_tiro >= self.cooldown_tiro):
+            if self.nivel_tiro == 1:
+                bala = TiroPlayer(self.screen, self.configs, self, speedy=0.0)
+                balas.add(bala)
+                bala.son.play()
+            elif self.nivel_tiro == 2:
+                b1 = TiroPlayer(self.screen, self.configs, self, speedy=-1.5)
+                b2 = TiroPlayer(self.screen, self.configs, self, speedy=1.5)
+                balas.add(b1, b2)
+                b1.son.play()
+            else:
+                b1 = TiroPlayer(self.screen, self.configs, self, speedy=0.0)
+                b2 = TiroPlayer(self.screen, self.configs, self, speedy=-2.5)
+                b3 = TiroPlayer(self.screen, self.configs, self, speedy=2.5)
+                balas.add(b1, b2, b3)
+                b1.son.play()
             self.ultimo_tiro = time
 
     def danificar(self, dano):
