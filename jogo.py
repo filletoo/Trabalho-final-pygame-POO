@@ -69,66 +69,74 @@ class Jogo:
         check_eventos(evento, self.player)
 
       if self.player.jogar is False :
-          self.menu.exibir_menu()
-          self.menu.son_de_fundo.play()
+          self.exibir_menu()
+
       else:    
         self.menu.son_de_fundo.stop()
         if self.player.vida > 0:
-          self.ultimo_spawn_nave = spawn_nave_wave(self.tela, self.naves, self.ultimo_spawn_nave, self.configs)
-          self.ultimo_spawn_nuvem = spawn_nuvem(self.tela, self.nuvens, self.ultimo_spawn_nuvem, self.configs)
-            
-          if self.ticks % 70 == 0:
-            for nave in self.naves:
-              nave.atirar(self.balas_inimigas)
-              print(self.configs.tam_tiro_player)
-
-          self.nuvens.update()
-          for nuvem in self.nuvens:
-            nuvem.jogar_powerup(self.powerups)
-
-          self.player.update()
-          self.player.atirar(self.balas_player)
-          self.balas_player.update()
-
-          self.naves.update()
-          self.balas_inimigas.update()
-          
-
-          check_colisoes(
-              self.tela, self.configs,
-              self.player,
-              self.naves,
-              self.balas_player,
-              self.balas_inimigas,
-              self.powerups,
-              self.explosoes
-          )
-          self.powerups.update()
-          self.explosoes.update()
-          self.explosoes.draw(self.tela)
-          self.player.draw()
-          self.powerups.draw(self.tela)
-          self.naves.draw(self.tela)
-          self.balas_inimigas.draw(self.tela)
-          self.nuvens.draw(self.tela)
-          self.balas_player.draw(self.tela)
-          self.vida.exibir_vida(self.player.vida)
-          self.pontos.exibir_pontos(self.player.pontos)
-          self.nivel.exibir_nivel(self.player.nivel)
-          #self.son_de_fundo.play()
-
+          self.update_jogo()
           self.ticks += 1
+
         else:
-          if self.tocar_game_over:
-            self.son_game_over.play()
-            self.tocar_game_over = False
-
-          self.tela.blit(self.texto, (270, 230))
-          self.tela.blit(self.instrucao, (95, 300))
-
-          if self.player.jogar_de_novo:
-            self.resetar()
-            self.player.jogar = True
+          self.gameover()
 
       pygame.display.update()
       self.clk.tick(40)
+
+  def update_jogo(self):
+    self.ultimo_spawn_nave = spawn_nave_wave(self.tela, self.naves, self.ultimo_spawn_nave, self.configs)
+    self.ultimo_spawn_nuvem = spawn_nuvem(self.tela, self.nuvens, self.ultimo_spawn_nuvem, self.configs)
+      
+    if self.ticks % 70 == 0:
+      for nave in self.naves:
+        nave.atirar(self.balas_inimigas)
+
+    for nuvem in self.nuvens:
+      nuvem.jogar_powerup(self.powerups)
+
+    self.player.atirar(self.balas_player)
+    check_colisoes(
+            self.tela, self.configs,
+            self.player,
+            self.naves,
+            self.balas_player,
+            self.balas_inimigas,
+            self.powerups,
+            self.explosoes
+        )
+    
+    self.player.update()
+    self.balas_player.update()
+    self.nuvens.update()
+    self.naves.update()
+    self.balas_inimigas.update()
+    self.powerups.update()
+    self.explosoes.update()
+
+    self.explosoes.draw(self.tela)
+    self.player.draw()
+    self.powerups.draw(self.tela)
+    self.naves.draw(self.tela)
+    self.balas_inimigas.draw(self.tela)
+    self.nuvens.draw(self.tela)
+    self.balas_player.draw(self.tela)
+    
+    self.vida.exibir_vida(self.player.vida)
+    self.pontos.exibir_pontos(self.player.pontos)
+    self.nivel.exibir_nivel(self.player.nivel)
+
+  def exibir_menu(self):
+    self.menu.exibir_menu()
+    self.menu.son_de_fundo.play()
+
+  def gameover(self):
+    if self.tocar_game_over:
+      self.son_game_over.play()
+      self.tocar_game_over = False
+
+    self.tela.blit(self.texto, (270, 230))
+    self.tela.blit(self.instrucao, (95, 300))
+
+    if self.player.jogar_de_novo:
+      self.resetar()
+      self.player.jogar = True
