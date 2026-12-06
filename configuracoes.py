@@ -13,7 +13,7 @@ class Settings():
         self.nuvem_spd = -5
         self.tiro_player_spd = 12
         self.tiro_nave_spd = 5
-        self.powerup_spd = -3
+        self.powerup_spd = 3
 
         #vidas e danos
         self.player_vida = 5
@@ -57,3 +57,4 @@ class Settings():
         self.cooldown_nuvem_spawn = 4000
         self.duracao_raio = 1000
         self.duracao_inv = 4000
+        self.duracao_powerup = 6000
