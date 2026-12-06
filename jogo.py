@@ -24,6 +24,7 @@ class Jogo:
         True,
         self.configs.dorado,
     )
+  
 
     #self.son_de_fundo = pygame.mixer.Sound("sounds/trilha_fundo.wav")
     #self.son_de_fundo.set_volume(0.10)
@@ -37,6 +38,7 @@ class Jogo:
     self.pontos = Pontos(self.tela, self.configs)
     self.menu = Menu(self.tela, self.configs)
     self.nivel = Nivel(self.tela, self.configs)
+    self.pontuacao = self.fonte_ins.render( f"TOTAL DE PONTOS: {self.pontos} NIVEL MAXIMO: {self.nivel}",True, self.configs.dorado,)
 
     self.clk = pygame.Clock()
     self.quit = False
@@ -45,6 +47,7 @@ class Jogo:
     self.resetar()
 
   def resetar(self):
+    self.configs = Settings()
     self.player = Aviao(self.tela, self.configs)
     self.naves: Group[NaveInimiga] = Group()
     self.balas_inimigas: Group[TiroInimigo] = Group()
@@ -54,8 +57,9 @@ class Jogo:
     self.powerups: Group[Powerup] = Group()
     self.ticks = 0
     self.tocar_game_over = True
-    self.ultimo_spawn = 0
-    self.configs = Settings()
+    self.ultimo_spawn_nave = 0
+    self.ultimo_spawn_nuvem = 0
+
 
   def run_game(self):
     while not self.quit: 
@@ -102,7 +106,7 @@ class Jogo:
             self.balas_player,
             self.balas_inimigas,
             self.powerups,
-            self.explosoes
+            self.explosoes,
         )
     
     self.player.update()
@@ -134,8 +138,16 @@ class Jogo:
       self.son_game_over.play()
       self.tocar_game_over = False
 
-    self.tela.blit(self.texto, (270, 230))
-    self.tela.blit(self.instrucao, (95, 300))
+    pontuacao = self.fonte_ins.render(
+        f"TOTAL DE PONTOS: {self.player.pontos}  |  NÍVEL MÁXIMO: {self.player.nivel}",
+        True,
+        self.configs.dorado,
+    )
+
+    centro_x = self.configs.screen_width // 2
+    self.tela.blit(self.texto, self.texto.get_rect(center=(centro_x, 220)))
+    self.tela.blit(pontuacao, pontuacao.get_rect(center=(centro_x, 275)))
+    self.tela.blit(self.instrucao, self.instrucao.get_rect(center=(centro_x, 325)))
 
     if self.player.jogar_de_novo:
       self.resetar()
