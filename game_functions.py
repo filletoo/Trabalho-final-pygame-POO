@@ -117,14 +117,13 @@ def check_colisoes(
       if nave.vida <= 0:
         explosao = Explosao(screen, configs, nave.rect.x, nave.rect.top)
         explosoes.add(explosao)
-        nave.kill()
         explosao.son.play()
+        nave.kill()
         player.pontos += 1
-        if player.pontos % 10 == 0 and player.pontos != 0:
-            if player.pontos//10 >= player.nivel:        
-                player.nivel = 1 + player.pontos//10
-                configs.n = 1 + player.pontos//10
-                configs.m = 3 + player.pontos//10
+        if player.pontos % 2 == 0 and player.pontos != 0:      
+            player.nivel += 1
+            configs.n = min(5, configs.n + 1)
+            configs.m = min(5, configs.m + 1)
 
   for powerup in pygame.sprite.spritecollide(player, powerups, True):
       powerup.aplicar(player, naves, balas_inimigas, explosoes)       
@@ -140,13 +139,12 @@ def check_colisoes(
   
 
   if not player.invencivel:
-    if len(acertos_player) > 0:
-        for bala in acertos_player:
-            player.danificar(bala.dano)
-            player.son.play()    
+    for bala in acertos_player:
+        player.danificar(bala.dano)
+        player.son.play()    
     
         
-    # 3. Colisão direta de naves, nuvens ou raios contra o player
+    # 3. Colisão direta de naves contra o player
     for nave in pygame.sprite.spritecollide(player, naves, True):
         player.danificar(nave.dano)
         player.son.play() 
