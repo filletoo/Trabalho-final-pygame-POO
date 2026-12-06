@@ -30,9 +30,11 @@ class Powerup(Sprite):
         self.image = pygame.transform.scale(self.image, self.configs.tam_powerup)
         self.rect = self.image.get_rect(center=nuvem.rect.center)
         self.speed = self.configs.powerup_spd
+        self.son = pygame.mixer.Sound("sounds/powerup.wav")
+
 
     def update(self):
-        self.rect.y -= self.speed
+        self.rect.y += self.speed
         if self.rect.bottom > self.screen.get_height():
             self.kill()
 
@@ -40,18 +42,21 @@ class Powerup(Sprite):
         self.screen.blit(self.image, self.rect)
 
     def aplicar(self, player, naves, balas_inimigas, explosoes):
+        self.son.play()
         acoes = {
             "dano": lambda: self.aumentar_dano(player),
             "explosao": lambda: self.explosao(player, naves, balas_inimigas, explosoes),
             "invencibilidade": lambda: self.invencibilidade(player),
-            "aumento_tiro": lambda: self.aumento_tiro(self.configs),
-            "velocidade_tiro": lambda: self.aumentar_velocidade_tiros(player, self.configs),
+            "aumento_tiro": lambda: self.aumento_tiro(player),
+            "velocidade_tiro": lambda: self.aumentar_velocidade_tiros(player),
             "vida_extra": lambda: self.vida_extra(player),
         }
         acoes[self.tipo]()
 
     def aumentar_dano(self, player):
         player.dano += 1
+        player.fim_dano = pygame.time.get_ticks() + self.configs.duracao_powerup
+
 
     def explosao(self, player, naves, balas_inimigas, explosoes):
         for nave in list(naves):
@@ -73,12 +78,14 @@ class Powerup(Sprite):
         player.set_invencivel(True)
 
 
-    def aumento_tiro(self, configs: Settings):
-        configs.tam_tiro_player = (configs.tam_tiro_player[0] + 30, configs.tam_tiro_player[1] + 30)
-      
-    def aumentar_velocidade_tiros(self, player, configs: Settings):
-        configs.tiro_player_spd += 3
+    def aumento_tiro(self, player):
+        player.nivel_tiro = min(3, player.nivel_tiro + 1)
+        player.fim_aumento_tiro = pygame.time.get_ticks() + self.configs.duracao_powerup
+
+    def aumentar_velocidade_tiros(self, player):
+        player.velocidade_tiro += 3
         player.cooldown_tiro = max(100, player.cooldown_tiro - 35)
+        player.fim_velocidade_tiro = pygame.time.get_ticks() + self.configs.duracao_powerup
 
     def vida_extra(self, player):
         player.vida += 1
