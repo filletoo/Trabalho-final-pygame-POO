@@ -37,7 +37,7 @@ class TiroPlayer(Tiro):
     self.speedx = self.speed
     self.speedy = speedy
 
-    self.image = pygame.image.load("images/tiro.png").convert_alpha()
+    self.image = configs.imagem_tiro_player.copy()
     self.image = pygame.transform.scale(self.image, configs.tam_tiro_player)
     self.son = pygame.mixer.Sound("sounds/tiro_player.wav")
     self.rect = self.image.get_rect()

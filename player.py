@@ -23,7 +23,7 @@ class Aviao(Sprite):
         self.screen = screen
         self.configs = configs
 
-        self.image = pygame.image.load('images/aviao.png')
+        self.image = configs.imagem_aviao.copy()
         self.image = pygame.transform.scale(self.image, configs.tam_player)
         self.son = pygame.mixer.Sound("sounds/dano.wav")
         self.rect = self.image.get_rect()

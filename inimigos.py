@@ -21,7 +21,7 @@ class NaveInimiga(Sprite):
         self.speed = configs.nave_spd
 
         #imagem
-        self.image_original = pygame.image.load("images/nave.png").convert_alpha()
+        self.image_original = configs.imagem_nave.copy()
         self.image_original = pygame.transform.scale(self.image_original, configs.tam_nave)
         self.image = self.image_original.copy()
         self.filtro_dano = pygame.Surface(self.image.get_size(), pygame.SRCALPHA)
@@ -95,7 +95,7 @@ class Nuvem(Sprite):
         self.x_soltar_powerup = random.randint(120, configs.screen_width - 80)
 
         #imagem
-        self.image = pygame.image.load("images/nuvem.png")
+        self.image = configs.imagem_nuvem.copy()
         self.image = pygame.transform.scale(self.image, configs.tam_nuvem)
         self.rect = self.image.get_rect()
         self.screen_rect = screen.get_rect()

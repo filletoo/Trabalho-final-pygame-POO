@@ -11,11 +11,12 @@ from pensa_num_nome import Menu, Pontos, Vida, Explosao, Nivel, Powerup, Fundo
 class Jogo:
   def __init__(self):
     pygame.init()
-    
-    self.tela = pygame.display.set_mode(
-        (800, 600)
-    )
     self.configs = Settings()
+    self.tela = pygame.display.set_mode(
+        (self.configs.screen_width, self.configs.screen_height)
+    )
+
+    self.configs.inicializar_imagens()
     self.fonte = pygame.font.SysFont("arial", 48, bold=True)
     self.fonte_ins = pygame.font.SysFont("arial", 25, bold=True)
     self.texto = self.fonte.render("Game Over!", True, self.configs.vermelho)
@@ -48,6 +49,7 @@ class Jogo:
 
   def resetar(self):
     self.configs = Settings()
+    self.configs.inicializar_imagens()
     self.player = Aviao(self.tela, self.configs)
     self.naves: Group[NaveInimiga] = Group()
     self.balas_inimigas: Group[TiroInimigo] = Group()

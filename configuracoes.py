@@ -60,4 +60,13 @@ class Settings():
         self.duracao_inv = 4000
         self.duracao_powerup = 6000
 
-        self.imagem_tiros_naves = pygame.image.load("images/bullet.png").convert_alpha()
+
+    def inicializar_imagens(self):
+        if pygame.display.get_init():
+            print("Display init:", pygame.display.get_init())
+            print("Surface:", pygame.display.get_surface())
+            self.imagem_tiros_naves = pygame.image.load("images/bullet.png").convert_alpha()
+            self.imagem_aviao = pygame.image.load("images/aviao.png").convert_alpha()
+            self.imagem_nave = pygame.image.load("images/nave.png").convert_alpha()
+            self.imagem_nuvem = pygame.image.load("images/nuvem.png").convert_alpha()
+            self.imagem_tiro_player = pygame.image.load("images/tiro.png").convert_alpha()
