@@ -31,10 +31,11 @@ class Tiro(Sprite):
 
 class TiroPlayer(Tiro):
   
-  def __init__(self, screen: pygame.Surface, configs: Settings, player):
+  def __init__(self, screen: pygame.Surface, configs: Settings, player, speedy: float = 0.0):
     super().__init__(screen, configs, player)
-    self.speed = configs.tiro_player_spd
+    self.speed = player.velocidade_tiro
     self.speedx = self.speed
+    self.speedy = speedy
 
     self.image = pygame.image.load("images/tiro.png").convert_alpha()
     self.image = pygame.transform.scale(self.image, configs.tam_tiro_player)
