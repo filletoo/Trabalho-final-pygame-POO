@@ -84,11 +84,9 @@ def spawn_nuvem(screen: pygame.Surface, nuvens: Group[Nuvem], ultimo_spawn, conf
     time = pygame.time.get_ticks()
     
     if (time - ultimo_spawn >= configs.cooldown_nuvem_spawn):
-        #spawnar = random.random() >= 0.4
-        spawnar = True
+        spawnar = random.random() >= 0.4
         if spawnar:
-            pos_powerup = random.choice(range(10, screen.get_width()))
-            nuvem = Nuvem(screen, configs, pos_powerup, configs.screen_width, 0)
+            nuvem = Nuvem(screen, configs, configs.screen_width, 0)
             nuvens.add(nuvem)
 
         ultimo_spawn = time
@@ -127,6 +125,9 @@ def check_colisoes(
             configs.n += 1
             configs.m += 1
 
+  for powerup in pygame.sprite.spritecollide(player, powerups, True):
+      powerup.aplicar(player, naves, balas_inimigas, explosoes)       
+
   # 2. Tiros inimigos acertando o player
   acertos_player = pygame.sprite.spritecollide(
       player,
@@ -149,6 +150,5 @@ def check_colisoes(
         player.danificar(nave.dano)
         player.son.play() 
 
-  for powerup in pygame.sprite.spritecollide(player, powerups, True):
-      powerup.aplicar(player, naves, balas_inimigas, explosoes)
+ 
         
