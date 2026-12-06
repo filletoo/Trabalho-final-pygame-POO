@@ -120,7 +120,7 @@ def check_colisoes(
         explosao.son.play()
         nave.kill()
         player.pontos += 1
-        if player.pontos % 2 == 0 and player.pontos != 0:      
+        if player.pontos % 5 == 0 and player.pontos != 0:      
             player.nivel += 1
             configs.n = min(5, configs.n + 1)
             configs.m = min(5, configs.m + 1)
