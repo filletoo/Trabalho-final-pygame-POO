@@ -210,3 +210,21 @@ class Explosao(Sprite):
   def draw(self):
      self.screen.blit(self.image, self.rect)
      #self.son.play()
+
+class Fundo(Sprite):
+   def __init__(self, screen: pygame.Surface, configs: Settings, posx):
+       super(Fundo, self).__init__()
+       self.screen = screen
+       self.screen_rect = screen.get_rect()
+       self.configs = configs
+       self.speed = configs.fundo_spd
+       self.image = pygame.image.load("images/fundo.jpg")
+       self.image = pygame.transform.scale(self.image, (configs.screen_width, configs.screen_height))
+       self.rect = self.image.get_rect()
+       self.rect.x = posx
+       
+   def update(self):
+      if self.rect.right <= 0:
+         self.rect.left = self.configs.screen_width
+      else:
+         self.rect.x += self.speed

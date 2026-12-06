@@ -56,7 +56,6 @@ class TiroPlayer(Tiro):
 
 
 class TiroInimigo(Tiro):
-
   def __init__(self, screen: pygame.Surface, configs: Settings, inimigo):
     super().__init__(screen, configs, inimigo)
     self.speed = inimigo.speed - configs.tiro_nave_spd

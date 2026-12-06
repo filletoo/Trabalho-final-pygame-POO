@@ -21,29 +21,37 @@ class NaveInimiga(Sprite):
         self.speed = configs.nave_spd
 
         #imagem
-        self.image = pygame.image.load("images/nave.png").convert_alpha()
-        self.image = pygame.transform.scale(self.image, configs.tam_nave)
-        #self.imagem_original = self.image.copy()
-        #self.filtro_dano = pygame.Surface(self.image.get_size(), pygame.SRCALPHA)
-        #self.filtro_dano.fill((255, 90, 90, 255))
+        self.image_original = pygame.image.load("images/nave.png").convert_alpha()
+        self.image_original = pygame.transform.scale(self.image_original, configs.tam_nave)
+        self.image = self.image_original.copy()
+        self.filtro_dano = pygame.Surface(self.image.get_size(), pygame.SRCALPHA)
+        self.filtro_dano.fill((255, 90, 90, 255))
         self.rect = self.image.get_rect()
         self.screen_rect = screen.get_rect()
     
         #posicao inicial
         self.rect.x = posx
         self.rect.y = posy
-        self.danificado = True
+        self.danificado = False
+        self.ultimo_dano = 0
 
-    def draw(self):
-        if self.danificado:
-            #self.image = self.imagem_original.copy()
-            #self.image.blit(self.filtro_dano, (0, 0), special_flags=pygame.BLEND_RGBA_MULT)
-            self.screen.blit(self.image, self.rect)
+    def draw(self):   
+        self.screen.blit(self.image, self.rect)
         
     def update(self):
+        time = pygame.time.get_ticks()
+        if self.danificado and (time - self.ultimo_dano) >= 200:
+            self.danificado = False
+
         self.rect.x += self.speed
         if self.rect.right < 0:
             self.kill() #para eles nao atirar de fora da tela 
+
+        elif self.danificado:
+            self.image.blit(self.filtro_dano, (0, 0), special_flags=pygame.BLEND_RGBA_MULT)
+
+        else:
+            self.image = self.image_original.copy()
 
     def atirar(self, balas: Group):
         if self.tipo == 'normal':
@@ -69,6 +77,8 @@ class NaveInimiga(Sprite):
 
     def danificar(self, dano):
         self.vida -= dano
+        self.danificado = True
+        self.ultimo_dano = pygame.time.get_ticks()
 
 class Nuvem(Sprite):
     def __init__(self, screen, configs: Settings, posx, posy):
@@ -78,7 +88,6 @@ class Nuvem(Sprite):
 
         #configuracoes
         self.dano = configs.nuvem_dano
-        #self.pos_powerup = pos_powerup
         self.ja_jogou = False
         self.speed = configs.nuvem_spd
         self.vai_soltar_powerup = random.random() < 0.5

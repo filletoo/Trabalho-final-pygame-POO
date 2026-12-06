@@ -100,7 +100,7 @@ class Aviao(Sprite):
             self.cooldown_tiro = self.cooldown_base
             self.fim_velocidade_tiro = 0
 
-        if (time - self.tempo_ultimo_pisca) >= 200 and self.invencivel:
+        if self.invencivel and (time - self.tempo_ultimo_pisca) >= 200 :
             self.visivel = not self.visivel
             self.tempo_ultimo_pisca = time
         

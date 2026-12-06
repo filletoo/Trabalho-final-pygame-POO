@@ -6,7 +6,7 @@ class Settings():
         self.screen_width = 800
         self.screen_height = 600
         self.bg_color = (230,230,230)
-
+        self.fundo_spd = -1
         #velocidades
         self.player_spd = 10
         self.nave_spd = -3
@@ -39,7 +39,6 @@ class Settings():
         self.tam_nave = (170, 70)
         self.tam_tiro_player = (25, 15)
         self.tam_nuvem = (100, 70)
-        self.tam_raio = 50 #só a largura
         self.tam_fum = (800,600)
         self.tam_vida = (40,40)
         self.tam_pontos = (30,30)

@@ -121,9 +121,10 @@ def check_colisoes(
         explosao.son.play()
         player.pontos += 1
         if player.pontos % 10 == 0 and player.pontos != 0:
-            player.nivel += 1
-            configs.n += 1
-            configs.m += 1
+            if player.pontos//10 >= player.nivel:        
+                player.nivel = 1 + player.pontos//10
+                configs.n = 1 + player.pontos//10
+                configs.m = 3 + player.pontos//10
 
   for powerup in pygame.sprite.spritecollide(player, powerups, True):
       powerup.aplicar(player, naves, balas_inimigas, explosoes)       

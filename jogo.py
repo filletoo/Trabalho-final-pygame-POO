@@ -6,7 +6,7 @@ from player import Aviao
 import pygame
 from pygame.sprite import Group
 from tiros import TiroInimigo, TiroPlayer
-from pensa_num_nome import Menu, Pontos, Vida, Explosao, Nivel, Powerup
+from pensa_num_nome import Menu, Pontos, Vida, Explosao, Nivel, Powerup, Fundo
 
 class Jogo:
   def __init__(self):
@@ -25,14 +25,14 @@ class Jogo:
         self.configs.dorado,
     )
   
+    self.fundos = Group()
+    self.fundos.add(Fundo(self.tela, self.configs, 0))
+    self.fundos.add(Fundo(self.tela, self.configs, self.configs.screen_width))
 
     #self.son_de_fundo = pygame.mixer.Sound("sounds/trilha_fundo.wav")
     #self.son_de_fundo.set_volume(0.10)
     self.tocar_game_over = True
     self.son_game_over = pygame.mixer.Sound("sounds/game_over.wav")
-    self.image = pygame.image.load("images/fundo.jpg").convert()
-    self.image = pygame.transform.scale(self.image, self.configs.tam_fum)
-    self.rect = self.image.get_rect()
 
     self.vida = Vida(self.tela, self.configs)
     self.pontos = Pontos(self.tela, self.configs)
@@ -60,10 +60,10 @@ class Jogo:
     self.ultimo_spawn_nave = 0
     self.ultimo_spawn_nuvem = 0
 
-
   def run_game(self):
     while not self.quit: 
-      self.tela.blit(self.image, self.rect)
+      self.fundos.update()
+      self.fundos.draw(self.tela)
 
       for evento in pygame.event.get():
         if evento.type == pygame.QUIT:
@@ -108,7 +108,7 @@ class Jogo:
             self.powerups,
             self.explosoes,
         )
-    
+
     self.player.update()
     self.balas_player.update()
     self.nuvens.update()
