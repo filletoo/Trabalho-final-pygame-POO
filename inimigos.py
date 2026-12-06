@@ -71,25 +71,19 @@ class NaveInimiga(Sprite):
         self.vida -= dano
 
 class Nuvem(Sprite):
-    TIPO_POWERUPS = [
-                    "dano",
-                    "explosao",
-                    "invencibilidade",
-                    "aumento_tiro",
-                    "velocidade_tiro",
-                    "vida_extra",
-                ]
-    
-    def __init__(self, screen, configs: Settings, pos_powerup, posx, posy):
+    def __init__(self, screen, configs: Settings, posx, posy):
         super(Nuvem, self).__init__()
         self.screen = screen
         self.configs = configs
 
         #configuracoes
         self.dano = configs.nuvem_dano
-        self.speed = configs.nuvem_spd
-        self.pos_powerup = pos_powerup
+        #self.pos_powerup = pos_powerup
         self.ja_jogou = False
+        self.speed = configs.nuvem_spd
+        self.vai_soltar_powerup = random.random() < 0.5
+        self.ja_soltou_powerup = False
+        self.x_soltar_powerup = random.randint(120, configs.screen_width - 80)
 
         #imagem
         self.image = pygame.image.load("images/nuvem.png")
@@ -111,8 +105,6 @@ class Nuvem(Sprite):
             self.rect.x += self.speed
 
     def jogar_powerup(self, powerups: Group):
-        if not self.ja_jogou and self.rect.centerx <= self.pos_powerup:
-            tipo = random.choice(Nuvem.TIPO_POWERUPS)
-            powerup = Powerup(self.screen, self.configs, self, tipo)
-            powerups.add(powerup)
-            self.ja_jogou = True
+     if (self.vai_soltar_powerup and not self.ja_soltou_powerup and self.rect.centerx <= self.x_soltar_powerup ):
+            powerups.add(Powerup(self.screen, self.configs, self))
+            self.ja_soltou_powerup = True
