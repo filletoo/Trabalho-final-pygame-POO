@@ -11,6 +11,7 @@ from nuvem import Nuvem, Powerup
 class Jogo:
   def __init__(self):
     pygame.init()
+    pygame.display.set_caption("Live Space")
     self.configs = Settings()
     self.tela = pygame.display.set_mode(
         (self.configs.screen_width, self.configs.screen_height)
