@@ -84,7 +84,7 @@ def spawn_nave_wave(screen, naves: Group, ultimo_spawn, configs: Settings):
     if (time - ultimo_spawn >= configs.cooldown_nave_spawn):
         quant = random.choice(range(configs.n , configs.m + 1))
         nave_h = configs.tam_nave[1]
-        desl = random.randint(0, 300)
+        desl = random.randint(0, 100)
         
         #escolhe quant posicoes para spawnar as naves
         posicoes = random.sample(range(nave_h//2 + desl, configs.screen_height - nave_h//2, int(nave_h*1.5)), k=quant)
