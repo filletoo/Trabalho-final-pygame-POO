@@ -1,12 +1,12 @@
-import random
+import pygame
 from configuracoes import Settings
 from game_functions import *
-from inimigos import NaveInimiga, Nuvem
+from inimigos import NaveInimiga, Explosao
 from player import Aviao
-import pygame
 from pygame.sprite import Group
 from tiros import TiroInimigo, TiroPlayer
-from pensa_num_nome import Menu, Pontos, Vida, Explosao, Nivel, Powerup, Fundo
+from jogo_extras import Menu, Pontos, Vida, Nivel, Fundo
+from nuvem import Nuvem, Powerup
 
 class Jogo:
   def __init__(self):
@@ -25,13 +25,11 @@ class Jogo:
         True,
         self.configs.dorado,
     )
-  
+
     self.fundos = Group()
     self.fundos.add(Fundo(self.tela, self.configs, 0))
     self.fundos.add(Fundo(self.tela, self.configs, self.configs.screen_width))
 
-    #self.son_de_fundo = pygame.mixer.Sound("sounds/trilha_fundo.wav")
-    #self.son_de_fundo.set_volume(0.10)
     self.tocar_game_over = True
     self.son_game_over = pygame.mixer.Sound("sounds/game_over.wav")
 
@@ -89,21 +87,12 @@ class Jogo:
       self.clk.tick(40)
 
   def update_jogo(self):
-    time = pygame.time.get_ticks()
+    self.player.atirar(self.balas_player)
 
     self.ultimo_spawn_nave = spawn_nave_wave(self.tela, self.naves, self.ultimo_spawn_nave, self.configs)
     self.ultimo_spawn_nuvem = spawn_nuvem(self.tela, self.nuvens, self.ultimo_spawn_nuvem, self.configs)
-      
-    if (time - self.ultimo_tiro_naves) >= self.configs.cooldown_tiro_naves:
-      for nave in self.naves:
-        nave.atirar(self.balas_inimigas)
-
-      self.ultimo_tiro_naves = time
-
-    for nuvem in self.nuvens:
-      nuvem.jogar_powerup(self.powerups)
-
-    self.player.atirar(self.balas_player)
+    naves_atirar(self.naves, self.balas_inimigas)
+    nuvens_jogar_powerup(self.nuvens, self.powerups)
 
     check_colisoes(
             self.tela, self.configs,

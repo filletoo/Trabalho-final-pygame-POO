@@ -38,12 +38,12 @@ class Settings():
         self.m = 3
 
         #angulo de tiro da nave alternativa
-        self.nave_angle = 30
+        self.nave_angle = 60
         self.nave_tiros = 3
 
         #tamanhos (largura, altura)
-        self.tam_player = (125, 40)
-        self.tam_tiro_nave = (40, 25)
+        self.tam_player = (110, 30)
+        self.tam_tiro_nave = (40, 20)
         self.tam_nave = (160, 60)
         self.tam_tiro_player = (25, 15)
         self.tam_nuvem = (100, 70)
@@ -57,8 +57,8 @@ class Settings():
         self.tam_botao = (200, 100)
 
         #cooldowns e timers
-        self.cooldown_nave_spawn = 5000 #ms
-        self.cooldown_tiro_naves = 4000 
+        self.cooldown_nave_spawn = 4000 #ms
+        self.cooldown_tiro_naves = 2500
         self.cooldown_nuvem_spawn = 4000
         self.duracao_inv = 3000
         self.duracao_powerup = 6000
@@ -66,15 +66,9 @@ class Settings():
 
     def inicializar_imagens(self):
         if pygame.display.get_init():
-            self.imagem_tiros_naves = pygame.image.load("images/bullet.png").convert_alpha()
-            self.imagem_aviao = pygame.image.load("images/aviao.png").convert_alpha()
-            self.imagem_nave = pygame.image.load("images/nave.png").convert_alpha()
-            print("Display init:", pygame.display.get_init())
-            print("Surface:", pygame.display.get_surface())
-            self.imagem_tiros_naves = pygame.image.load("images/bala.png").convert_alpha()
-            self.imagem_aviao = pygame.image.load("images/player.png").convert_alpha()
-            self.imagem_nave = pygame.image.load("images/nave_normal.png").convert_alpha()
-            #self.imagem_tripla = pygame.image.load("images/nave_tripla.png").convert_alpha()
-            self.imagem_nuvem = pygame.image.load("images/nuvem.png").convert_alpha()
-            self.imagem_tiro_player = pygame.image.load("images/tiro.png").convert_alpha()
-            #self.image_menu = pygame.image.load("images/menu.png").convert_alpha()
+            self.imagem_tiros_naves = pygame.image.load("images/jogador_e_inimigos/bala.png").convert_alpha()
+            self.imagem_aviao = pygame.image.load("images/jogador_e_inimigos/player.png").convert_alpha()
+            self.imagem_nave_normal = pygame.image.load("images/jogador_e_inimigos/nave_normal.png").convert_alpha()
+            self.imagem_nave_alt = pygame.image.load("images/jogador_e_inimigos/nave_tripla.png").convert_alpha()
+            self.imagem_nuvem = pygame.image.load("images/jogador_e_inimigos/nuvem.png").convert_alpha()
+            self.imagem_tiro_player = pygame.image.load("images/jogador_e_inimigos/tiro.png").convert_alpha()

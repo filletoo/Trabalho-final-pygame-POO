@@ -19,7 +19,6 @@ class Tiro(Sprite):
     self.rect.x += self.speedx
     self.rect.y += self.speedy
 
-
     if (
         self.rect.left > self.configs.screen_width
         or self.rect.right < 0
@@ -30,7 +29,6 @@ class Tiro(Sprite):
 
 
 class TiroPlayer(Tiro):
-  
   def __init__(self, screen: pygame.Surface, configs: Settings, player, speedy: float = 0.0):
     super().__init__(screen, configs, player)
     self.speed = player.velocidade_tiro
@@ -43,7 +41,6 @@ class TiroPlayer(Tiro):
     self.rect = self.image.get_rect()
     self.rect.midleft = player.rect.midright
 
-
     largura_hb = max(10, int(self.rect.width * 0.4))
     altura_hb = max(8, int(self.rect.height * 0.6))
     self.hitbox = pygame.Rect(0, 0, largura_hb, altura_hb)
@@ -51,9 +48,7 @@ class TiroPlayer(Tiro):
 
   def update(self):
     super().update()
-    #self.son.play()
     self.hitbox.midright = self.rect.midright
-
 
 class TiroInimigo(Tiro):
   def __init__(self, screen: pygame.Surface, configs: Settings, inimigo):
@@ -74,7 +69,6 @@ class TiroInimigo(Tiro):
 
   def update(self):
     super().update()
-    #self.son.play()
     self.hitbox.center = self.rect.center
 
   def rotate(self, angulo):

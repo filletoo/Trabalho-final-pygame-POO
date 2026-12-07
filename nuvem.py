@@ -1,7 +1,9 @@
 import pygame
 from pygame.sprite import Sprite, Group
 from configuracoes import Settings
+from inimigos import Explosao
 import random
+
 class Nuvem(Sprite):
     def __init__(self, screen, configs: Settings, posx, posy):
         super(Nuvem, self).__init__()
@@ -37,9 +39,9 @@ class Nuvem(Sprite):
             self.rect.x += self.speed
 
     def jogar_powerup(self, powerups: Group):
-     if (self.vai_soltar_powerup and not self.ja_soltou_powerup and self.rect.centerx <= self.x_soltar_powerup ):
-            powerups.add(Powerup(self.screen, self.configs, self))
-            self.ja_soltou_powerup = True
+        if (self.vai_soltar_powerup and not self.ja_soltou_powerup and self.rect.centerx <= self.x_soltar_powerup ):
+                powerups.add(Powerup(self.screen, self.configs, self))
+                self.ja_soltou_powerup = True
 
 class Powerup(Sprite):
     TIPOS = [
@@ -63,7 +65,7 @@ class Powerup(Sprite):
         self.configs = configs
         self.tipo = tipo if tipo in self.TIPOS else random.choice(self.TIPOS)
 
-        caminho = f"images/powerup_{self.tipo}.png"
+        caminho = f"images/powerups/powerup_{self.tipo}.png"
         self.image = pygame.image.load(caminho).convert_alpha()
         self.image = pygame.transform.scale(self.image, self.configs.tam_powerup)
         self.rect = self.image.get_rect(center=nuvem.rect.center)
@@ -96,24 +98,24 @@ class Powerup(Sprite):
         player.fim_dano = pygame.time.get_ticks() + self.configs.duracao_powerup
 
     def explosao(self, player, naves, balas_inimigas, explosoes):
-        for nave in list(naves):
-            exp = Explosao(self.screen, self.configs, nave.rect.x, nave.rect.top)
-            explosoes.add(exp)
+        if len(naves) > 0:
+            for nave in list(naves):
+                exp = Explosao(self.screen, self.configs, nave.rect.x, nave.rect.top)
+                explosoes.add(exp)
+                nave.kill()
+                player.pontos += 1
+                if player.pontos % 10 == 0 and player.pontos != 0:
+                    player.nivel += 1
+                    self.configs.n += 1
+                    self.configs.m += 1
+            
             exp.son.play()
-            nave.kill()
-            player.pontos += 1
-            if player.pontos % 10 == 0 and player.pontos != 0:
-                player.nivel += 1
-                self.configs.n += 1
-                self.configs.m += 1
-
+            
         for bala in list(balas_inimigas):
             bala.kill()
 
-
     def invencibilidade(self, player):
         player.set_invencivel(True)
-
 
     def aumento_tiro(self, player):
         player.nivel_tiro = min(3, player.nivel_tiro + 1)

@@ -3,6 +3,7 @@ from pygame.sprite import Sprite, Group
 from configuracoes import Settings
 from tiros import TiroInimigo
 import math
+import random
 
 class NaveInimiga(Sprite):
     def __init__(self, screen, configs: Settings, tipo, posx, posy):
@@ -19,7 +20,11 @@ class NaveInimiga(Sprite):
         self.speed = configs.nave_spd
 
         #imagem
-        self.image_original = configs.imagem_nave.copy()
+        if tipo == 'normal':
+            self.image_original = configs.imagem_nave_normal.copy()
+        else:
+            self.image_original = configs.imagem_nave_alt.copy()
+
         self.image_original = pygame.transform.scale(self.image_original, configs.tam_nave)
         self.image = self.image_original.copy()
 
@@ -36,6 +41,7 @@ class NaveInimiga(Sprite):
         #flags
         self.danificado = False
         self.ultimo_dano = 0
+        self.ultimo_tiro = pygame.time.get_ticks() - random.choice(range(0, configs.cooldown_tiro_naves, 100))
 
     def draw(self):   
         self.screen.blit(self.image, self.rect)
@@ -56,26 +62,29 @@ class NaveInimiga(Sprite):
             self.image = self.image_original.copy()
 
     def atirar(self, balas: Group):
-        if self.tipo == 'normal':
-            bala = TiroInimigo(self.screen, self.configs, self)
-            balas.add(bala)
-
-        elif self.tipo == 'alt':
-            angulo = self.configs.nave_angle
-            ang_inicial = -(angulo // 2)
-            ang_final = angulo // 2
-            step = angulo // (self.configs.nave_tiros - 1)
-
-            angulos = list(range(ang_inicial, ang_final + 1, step))
-            for a in angulos:
-                a_ = a*math.pi/180
+        time = pygame.time.get_ticks()
+        if (time - self.ultimo_tiro) >= self.configs.cooldown_tiro_naves:
+            if self.tipo == 'normal':
                 bala = TiroInimigo(self.screen, self.configs, self)
-                bala.speedx = bala.speed*math.cos(a_)
-                bala.speedy = bala.speed*math.sin(a_)
-                bala.rotate(-a)
                 balas.add(bala)
-                
-        bala.son.play()
+
+            elif self.tipo == 'alt':
+                angulo = self.configs.nave_angle
+                ang_inicial = -(angulo // 2)
+                ang_final = angulo // 2
+                step = angulo // (self.configs.nave_tiros - 1)
+
+                angulos = list(range(ang_inicial, ang_final + 1, step))
+                for a in angulos:
+                    a_ = a*math.pi/180
+                    bala = TiroInimigo(self.screen, self.configs, self)
+                    bala.speedx = bala.speed*math.cos(a_)
+                    bala.speedy = bala.speed*math.sin(a_)
+                    bala.rotate(-a)
+                    balas.add(bala)
+                    
+            bala.son.play()
+            self.ultimo_tiro = time
 
     def danificar(self, dano):
         self.vida -= dano

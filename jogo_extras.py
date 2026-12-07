@@ -3,13 +3,35 @@ from configuracoes import Settings
 from pygame.sprite import Sprite, Group
 from butoes import Button
 
+class Menu(Sprite):
+  def __init__(self, screen: pygame.Surface, configs: Settings):
+    super(Menu, self).__init__()
+    self.screen = screen
+    self.configs = configs
+
+    self.son_de_fundo = pygame.mixer.Sound("sounds/trilha_fundo.wav")
+    self.son_de_fundo.set_volume(0.25)
+    self.prep_botoes()
+
+  def exibir_menu(self):
+    self.botoes.draw(self.screen)
+    
+  def prep_botoes(self):
+    self.botoes = Group()
+    botao_jogar = Button(self.configs, self.screen, 
+                          "images/menus_e_huds/jogar.png", "botao_jogar", -(self.configs.tam_botao[1]//2 + 10))
+    botao_sair = Button(self.configs, self.screen, 
+                        "images/menus_e_huds/sair.png", "botao_sair", self.configs.tam_botao[1]//2 + 10)
+
+    self.botoes.add(botao_jogar, botao_sair)
+  
 class Nivel(Sprite):
   def __init__(self, screen: pygame.Surface, configs: Settings):
     super(Nivel, self).__init__()
     self.screen = screen
     self.configs = configs   
 
-    self.image = pygame.image.load('images/nivel.png')
+    self.image = pygame.image.load('images/menus_e_huds/nivel.png')
     self.image = pygame.transform.scale(self.image,  self.configs.tam_nivel)
     self.rect = self.image.get_rect(midtop=(self.configs.screen_width // 2, 12))
 
@@ -21,39 +43,13 @@ class Nivel(Sprite):
      texto_rect = texto.get_rect(center=(self.rect.centerx + 16, self.rect.centery))
      self.screen.blit(texto, texto_rect)
 
-class Menu(Sprite):
-  def __init__(self, screen: pygame.Surface, configs: Settings):
-    super(Menu, self).__init__()
-    self.screen = screen
-    self.configs = configs
-
-    #self.image = configs.image_menu.copy()
-    #self.image = pygame.transform.scale(self.image, configs.tam_menu)
-    #self.rect = self.image.get_rect()
-    self.son_de_fundo = pygame.mixer.Sound("sounds/trilha_fundo.wav")
-    self.son_de_fundo.set_volume(0.25)
-    self.prep_botoes()
-
-  def exibir_menu(self):
-    #self.image.blit(self.image, self.rect)
-    self.botoes.draw(self.screen)
-    
-  def prep_botoes(self):
-        self.botoes = Group()
-        botao_jogar = Button(self.configs, self.screen, 
-                             "images/jogar.png", "botao_jogar", -(self.configs.tam_botao[1]//2 + 10))
-        botao_sair = Button(self.configs, self.screen, 
-                            "images/sair.png", "botao_sair", self.configs.tam_botao[1]//2 + 10)
-
-        self.botoes.add(botao_jogar, botao_sair)
-
 class Pontos(Sprite):
   def __init__(self, screen: pygame.Surface, configs: Settings):
     super(Pontos, self).__init__()
     self.screen = screen
     self.configs = configs
 
-    self.image = pygame.image.load('images/pontos.png').convert()
+    self.image = pygame.image.load('images/menus_e_huds/pontos.png').convert()
     self.image.set_colorkey((0, 0, 0))
     self.image = pygame.transform.scale(self.image,  self.configs.tam_pontos)
     self.rect = self.image.get_rect()
@@ -76,7 +72,7 @@ class Vida(Sprite):
         self.screen = screen
         self.configs = configs
 
-        self.image = pygame.image.load('images/vida.png')
+        self.image = pygame.image.load('images/menus_e_huds/vida.png')
         self.image = pygame.transform.scale(self.image,  self.configs.tam_vida)
         self.rect = self.image.get_rect()
 
@@ -97,10 +93,11 @@ class Fundo(Sprite):
    def __init__(self, screen: pygame.Surface, configs: Settings, posx):
        super(Fundo, self).__init__()
        self.screen = screen
-       self.screen_rect = screen.get_rect()
        self.configs = configs
+       
        self.speed = configs.fundo_spd
-       self.image = pygame.image.load("images/fundo.jpg")
+
+       self.image = pygame.image.load("images/menus_e_huds/fundo.jpg")
        self.image = pygame.transform.scale(self.image, (configs.screen_width, configs.screen_height))
        self.rect = self.image.get_rect()
        self.rect.x = posx

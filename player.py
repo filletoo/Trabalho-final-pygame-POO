@@ -3,57 +3,57 @@ from pygame.sprite import Sprite, Group
 from configuracoes import Settings
 from tiros import TiroPlayer
 from math import *
-import random
 
 class Aviao(Sprite):
     def __init__(self, screen: pygame.Surface, configs: Settings):
         super(Aviao, self).__init__()
-        self.ultimo_tiro = 0
-        self.cooldown_base = 250
-        self.cooldown_tiro = self.cooldown_base
-        self.inicio_inv = 0
+        self.screen = screen
+        self.configs = configs
 
-
-        #powerups
         #self.fim_inv = 0
         self.fim_dano = 0
         self.fim_aumento_tiro = 0
         self.fim_velocidade_tiro = 0        
 
-        self.screen = screen
-        self.configs = configs
-
+        #imagem e som
         self.image = configs.imagem_aviao.copy()
         self.image = pygame.transform.scale(self.image, configs.tam_player)
         self.son = pygame.mixer.Sound("sounds/dano.wav")
         self.rect = self.image.get_rect()
-        self.screen_rect = screen.get_rect()
-
 
         #seta a posição inicial
         self.rect.centery = screen.height//2
         self.rect.left = screen.width*0.10
-   
 
+        #configuracoes
         self.vida = configs.player_vida
         self.dano = configs.player_dano
         self.speed = configs.player_spd
         self.pontos = configs.pontos
         self.nivel = configs.nivel
         self.nivel_tiro = 1
-        self.velocidade_tiro = configs.tiro_nave_spd
+        self.velocidade_tiro = configs.tiro_player_spd
 
-        #flags de movimento
+        #flags
         self.moving_right = False
         self.moving_left = False
         self.moving_up = False
         self.moving_down = False
+
         self.atirando = False
+
         self.jogar_de_novo = False
         self.jogar = False
+
         self.invencivel = False
         self.visivel = True
+
+        #timers e cooldowns
         self.tempo_ultimo_pisca = 0
+        self.ultimo_tiro = 0
+        self.cooldown_base = 250
+        self.cooldown_tiro = self.cooldown_base
+        self.inicio_inv = 0
 
     def draw(self):
         if self.visivel:
@@ -85,16 +85,15 @@ class Aviao(Sprite):
         if (time - self.inicio_inv) >= self.configs.duracao_inv:
             self.set_invencivel(False)
 
+        #timers e cooldowns
         if self.fim_dano and time >= self.fim_dano:
             self.dano = self.configs.player_dano
             self.fim_dano = 0
 
-        
         if self.fim_aumento_tiro and time >= self.fim_aumento_tiro:
             self.nivel_tiro = 1
             self.fim_aumento_tiro = 0
 
-       
         if self.fim_velocidade_tiro and time >= self.fim_velocidade_tiro:
             self.velocidade_tiro = self.configs.tiro_player_spd
             self.cooldown_tiro = self.cooldown_base
@@ -111,17 +110,20 @@ class Aviao(Sprite):
                 bala = TiroPlayer(self.screen, self.configs, self, speedy=0.0)
                 balas.add(bala)
                 bala.son.play()
+
             elif self.nivel_tiro == 2:
                 b1 = TiroPlayer(self.screen, self.configs, self, speedy=-1.5)
                 b2 = TiroPlayer(self.screen, self.configs, self, speedy=1.5)
                 balas.add(b1, b2)
                 b1.son.play()
+
             else:
                 b1 = TiroPlayer(self.screen, self.configs, self, speedy=0.0)
                 b2 = TiroPlayer(self.screen, self.configs, self, speedy=-2.5)
                 b3 = TiroPlayer(self.screen, self.configs, self, speedy=2.5)
                 balas.add(b1, b2, b3)
                 b1.son.play()
+
             self.ultimo_tiro = time
 
     def danificar(self, dano):

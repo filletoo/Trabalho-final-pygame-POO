@@ -3,9 +3,9 @@ from pygame.sprite import Group
 import pygame
 from player import Aviao
 from configuracoes import Settings
-from inimigos import NaveInimiga, Nuvem
+from inimigos import NaveInimiga, Explosao
 import random
-from pensa_num_nome import Explosao, Powerup
+from nuvem import Nuvem, Powerup
 
 def check_eventos(evento: pygame.Event, jogo):
     if evento.type == pygame.KEYDOWN:
@@ -84,13 +84,14 @@ def spawn_nave_wave(screen, naves: Group, ultimo_spawn, configs: Settings):
     if (time - ultimo_spawn >= configs.cooldown_nave_spawn):
         quant = random.choice(range(configs.n , configs.m + 1))
         nave_h = configs.tam_nave[1]
-
+        desl = random.randint(0, 300)
+        
         #escolhe quant posicoes para spawnar as naves
-        posicoes = random.sample(range(nave_h//2, configs.screen_height - nave_h//2, int(nave_h*1.3)), k=quant)
+        posicoes = random.sample(range(nave_h//2 + desl, configs.screen_height - nave_h//2, int(nave_h*1.5)), k=quant)
 
         for p in posicoes:
            #triplo de chance de spawnar uma normal
-           tipo = random.choices(['normal', 'alt'], [3, 1], k=1)[0]
+           tipo = random.choices(['normal', 'alt'], [5, 1], k=1)[0]
            nova_nave = NaveInimiga(screen, configs, tipo, configs.screen_width, p)
            naves.add(nova_nave)
 
@@ -110,6 +111,14 @@ def spawn_nuvem(screen: pygame.Surface, nuvens: Group[Nuvem], ultimo_spawn, conf
         ultimo_spawn = time
         
     return ultimo_spawn
+
+def naves_atirar(naves, balas):
+    for nave in naves:
+        nave.atirar(balas)
+
+def nuvens_jogar_powerup(nuvens, powerups):
+    for n in nuvens:
+        n.jogar_powerup(powerups)
 
 def check_colisoes(
     screen: pygame.Surface,
@@ -139,10 +148,15 @@ def check_colisoes(
         explosao.son.play()
         nave.kill()
         player.pontos += 1
-        if player.pontos % 5 == 0 and player.pontos != 0:      
+
+        if player.pontos % 10 == 0 and player.pontos != 0:      
             player.nivel += 1
             configs.n = min(5, configs.n + 1)
             configs.m = min(5, configs.m + 1)
+
+        if player.pontos % 20 == 0 and player.pontos != 0:
+            configs.nave_spd = -(min(7, -configs.nave_spd*1.5))
+            configs.cooldown_tiro_naves = max(1500, configs.cooldown_tiro_naves - 2500*0.8)
 
   for powerup in pygame.sprite.spritecollide(player, powerups, True):
       powerup.aplicar(player, naves, balas_inimigas, explosoes)       
