@@ -87,7 +87,11 @@ def spawn_nave_wave(screen, naves: Group, ultimo_spawn, configs: Settings):
         desl = random.randint(0, 100)
         
         #escolhe quant posicoes para spawnar as naves
-        posicoes = random.sample(range(nave_h//2 + desl, configs.screen_height - nave_h//2, int(nave_h*1.5)), k=quant)
+        posicoes = range(nave_h//2 + desl, configs.screen_height - nave_h//2, int(nave_h*1.5))
+        if len(posicoes) < 5:
+           posicoes = random.sample(posicoes, len(posicoes))
+        else:
+           posicoes = random.sammple(posicoes, quant)
 
         for p in posicoes:
            #triplo de chance de spawnar uma normal
