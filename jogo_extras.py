@@ -64,13 +64,16 @@ class Pontos(Sprite):
     self.image = pygame.transform.scale(self.image,  self.configs.tam_pontos)
     self.rect = self.image.get_rect()
 
-    self.rect.topright = (725, 23)
+    self.margem = 15  
+    self.rect.top = 23
     self.fonte_vida = pygame.font.SysFont("arial", 25, bold=True)
 
   def exibir_pontos(self, ponto: int):
       qn_ponto = self.fonte_vida.render(f"x {ponto}", True, self.configs.vermelho)
-
       texto_rect = qn_ponto.get_rect()
+
+      largura_total = self.rect.width + 8 + texto_rect.width
+      self.rect.left = self.screen.get_width() - self.margem - largura_total
       texto_rect.midleft = (self.rect.right + 8, self.rect.centery - 4)
 
       self.screen.blit(self.image, self.rect)
