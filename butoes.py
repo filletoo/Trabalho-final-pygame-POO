@@ -1,4 +1,4 @@
-import pygame.font
+import pygame
 from pygame.sprite import Sprite
 
 class Button(Sprite):
@@ -16,10 +16,5 @@ class Button(Sprite):
         self.rect.center = self.screen_rect.center
         self.rect.y += posy
 
-        # A mensagem do botão deve ser preparada apenas uma vez
+        # identificar o botão
         self.nome = nome
-
-    def draw_button(self):
-        # Desenha um botão em branco e, em seguida, desenha a mensagem
-        self.screen.fill(self.button_color, self.rect)
-        self.screen.blit(self.msg_image, self.msg_image_rect)

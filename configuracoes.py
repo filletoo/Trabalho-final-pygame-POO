@@ -2,16 +2,22 @@ import pygame
 
 class Settings():
     def __init__(self):
-        """Inicializa as configurações estáticas do jogo."""
         #configurações da tela
         self.screen_width = 800
         self.screen_height = 600
         self.bg_color = (230,230,230)
-        self.fundo_spd = -1
+
+        #cores
+        self.vermelho = (255, 0, 0)
+        self.azul_marinho = (0, 51, 102)
+        self.dorado = (211, 175, 55)
+        
         #velocidades
+        self.fundo_spd = -1
         self.player_spd = 10
         self.nave_spd = -3
         self.nuvem_spd = -5
+
         self.tiro_player_spd = 12
         self.tiro_nave_spd = 5
         self.powerup_spd = 3
@@ -19,13 +25,14 @@ class Settings():
         #vidas e danos
         self.player_vida = 5
         self.nave_vida = 2
-
-        self.pontos = 0
+        
         self.player_dano = 1
         self.nave_dano = 1
         self.nuvem_dano = 2
         self.kill = 0
-        self.explosao_duracao = 500
+
+        #pontuacao
+        self.pontos = 0
         self.nivel = 1
         self.n = 1
         self.m = 3
@@ -48,23 +55,17 @@ class Settings():
         self.tam_nivel =(180,45)
         self.tam_powerup = (38, 38)
         self.tam_botao = (200, 100)
-        #cores
-        self.vermelho = (255, 0, 0)
-        self.azul_marinho = (0, 51, 102)
-        self.dorado = (211, 175, 55)
-        
-        self.cooldown_nave_spawn = 5000 #ms
-        self.cooldown_tiro_naves = 4000 #ms
-        self.cooldown_nuvem_spawn = 4000
-        self.duracao_raio = 1000
-        self.duracao_inv = 4000
-        self.duracao_powerup = 6000
 
+        #cooldowns e timers
+        self.cooldown_nave_spawn = 5000 #ms
+        self.cooldown_tiro_naves = 4000 
+        self.cooldown_nuvem_spawn = 4000
+        self.duracao_inv = 3000
+        self.duracao_powerup = 6000
+        self.explosao_duracao = 500
 
     def inicializar_imagens(self):
         if pygame.display.get_init():
-            print("Display init:", pygame.display.get_init())
-            print("Surface:", pygame.display.get_surface())
             self.imagem_tiros_naves = pygame.image.load("images/bullet.png").convert_alpha()
             self.imagem_aviao = pygame.image.load("images/aviao.png").convert_alpha()
             self.imagem_nave = pygame.image.load("images/nave.png").convert_alpha()
