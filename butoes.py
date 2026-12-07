@@ -2,19 +2,22 @@ import pygame
 from pygame.sprite import Sprite
 
 class Button(Sprite):
-    def __init__(self, configs, screen, imagem, nome, posy):
+    def __init__(self, configs, screen, imagem, nome, posy, posx = 0):
         super(Button, self).__init__()
 
         self.screen = screen
         self.screen_rect = screen.get_rect()
         self.configs = configs
+      
 
-        self.image = pygame.image.load(imagem)
-        self.image = pygame.transform.scale(self.image, configs.tam_botao)
-        self.rect = self.image.get_rect()
+        original = pygame.image.load(imagem).convert_alpha()
+        largura = configs.largura_botao
+        altura = round(original.get_height() * largura / original.get_width())
+        self.image = pygame.transform.smoothscale(original, (largura, altura))
 
-        self.rect.center = self.screen_rect.center
+        self.rect = self.image.get_rect(center=self.screen_rect.center)
         self.rect.y += posy
-
+        self.rect.x += posx
         # identificar o botão
         self.nome = nome
+
