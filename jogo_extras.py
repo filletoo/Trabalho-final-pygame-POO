@@ -22,10 +22,16 @@ class Menu(Sprite):
     
   def prep_botoes(self):
     self.botoes = Group()
+    largura, altura = self.screen.get_size()
+
+    cx = round(largura * self.configs.centro_botoes[0])
+    cy = round(altura * self.configs.centro_botoes[1])
+    dx = round(largura * self.configs.espaco_botoes)
+
     botao_jogar = Button(self.configs, self.screen, 
-                          "images/menus_e_huds/jogar.png", "botao_jogar", self.configs.posy_botao,  self.configs.posx_botao_jogar)
+                          "images/menus_e_huds/jogar.png", "botao_jogar", (cx - dx, cy))
     botao_sair = Button(self.configs, self.screen, 
-                        "images/menus_e_huds/sair.png", "botao_sair", self.configs.posy_botao,  self.configs.posx_botao_sair)
+                        "images/menus_e_huds/sair.png", "botao_sair",(cx + dx, cy))
 
     self.botoes.add(botao_jogar, botao_sair)
     
