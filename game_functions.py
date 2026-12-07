@@ -37,7 +37,7 @@ def check_keydown_events(evento, player: Aviao):
     if evento.key == pygame.K_SPACE:
         player.atirando = True
 
-    if evento.key == pygame.K_q or evento.key == pygame.K_ESCAPE and not player.jogar:
+    if evento.key == pygame.K_q or evento.key == pygame.K_ESCAPE:
         pygame.quit()
         sys.exit()
 

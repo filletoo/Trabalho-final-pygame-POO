@@ -54,7 +54,7 @@ class Settings():
         self.tam_explosao = (100, 100)
         self.tam_nivel =(180,45)
         self.tam_powerup = (38, 38)
-        self.tam_botao = (200, 100)
+        self.tam_botao = (400, 200)
 
         #cooldowns e timers
         self.cooldown_nave_spawn = 4000 #ms
