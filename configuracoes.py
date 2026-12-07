@@ -50,14 +50,14 @@ class Settings():
         self.tam_fum = (800,600)
         self.tam_vida = (40,40)
         self.tam_pontos = (30,30)
-        self.tam_menu = (800,600)
+        self.tam_menu = ( self.screen_width,self.screen_height)
         self.tam_explosao = (100, 100)
         self.tam_nivel =(180,45)
         self.tam_powerup = (38, 38)
         self.tam_botao = (400, 200)
 
         #configuração do menu
-        self.largura_botao = 165        
+        self.largura_botao = 200        
         self.posy_botao = 200
         self.posx_botao_jogar = -90
         self.posx_botao_sair = 90        
