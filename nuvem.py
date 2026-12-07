@@ -95,7 +95,6 @@ class Powerup(Sprite):
         player.dano += 1
         player.fim_dano = pygame.time.get_ticks() + self.configs.duracao_powerup
 
-
     def explosao(self, player, naves, balas_inimigas, explosoes):
         for nave in list(naves):
             exp = Explosao(self.screen, self.configs, nave.rect.x, nave.rect.top)
