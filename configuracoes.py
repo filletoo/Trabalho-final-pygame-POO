@@ -56,6 +56,12 @@ class Settings():
         self.tam_powerup = (38, 38)
         self.tam_botao = (400, 200)
 
+        #configuração do menu
+        self.largura_botao = 165        
+        self.posy_botao = 200
+        self.posx_botao_jogar = -90
+        self.posx_botao_sair = 90        
+
         #cooldowns e timers
         self.cooldown_nave_spawn = 4000 #ms
         self.cooldown_tiro_naves = 2500
@@ -72,3 +78,4 @@ class Settings():
             self.imagem_nave_alt = pygame.image.load("images/jogador_e_inimigos/nave_tripla.png").convert_alpha()
             self.imagem_nuvem = pygame.image.load("images/jogador_e_inimigos/nuvem.png").convert_alpha()
             self.imagem_tiro_player = pygame.image.load("images/jogador_e_inimigos/tiro.png").convert_alpha()
+            self.imagem_menu = pygame.image.load("images/menus_e_huds/menu.png").convert_alpha()
