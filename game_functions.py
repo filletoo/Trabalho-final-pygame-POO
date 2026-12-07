@@ -91,7 +91,7 @@ def spawn_nave_wave(screen, naves: Group, ultimo_spawn, configs: Settings):
         if len(posicoes) < 5:
            posicoes = random.sample(posicoes, len(posicoes))
         else:
-           posicoes = random.sammple(posicoes, quant)
+           posicoes = random.sample(posicoes, quant)
 
         for p in posicoes:
            #triplo de chance de spawnar uma normal
