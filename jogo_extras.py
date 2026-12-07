@@ -9,22 +9,26 @@ class Menu(Sprite):
     self.screen = screen
     self.configs = configs
 
+    self.image = self.configs.imagem_menu.copy()
+    self.image = pygame.transform.scale(self.image, self.configs.tam_menu)
+    self.rect = self.image.get_rect()
     self.son_de_fundo = pygame.mixer.Sound("sounds/trilha_fundo.wav")
     self.son_de_fundo.set_volume(0.25)
     self.prep_botoes()
 
   def exibir_menu(self):
+    self.screen.blit(self.image, self.rect)
     self.botoes.draw(self.screen)
     
   def prep_botoes(self):
     self.botoes = Group()
     botao_jogar = Button(self.configs, self.screen, 
-                          "images/menus_e_huds/jogar.png", "botao_jogar", -(self.configs.tam_botao[1]//2 + 10))
+                          "images/menus_e_huds/jogar.png", "botao_jogar", self.configs.posy_botao,  self.configs.posx_botao_jogar)
     botao_sair = Button(self.configs, self.screen, 
-                        "images/menus_e_huds/sair.png", "botao_sair", self.configs.tam_botao[1]//2 + 10)
+                        "images/menus_e_huds/sair.png", "botao_sair", self.configs.posy_botao,  self.configs.posx_botao_sair)
 
     self.botoes.add(botao_jogar, botao_sair)
-  
+    
 class Nivel(Sprite):
   def __init__(self, screen: pygame.Surface, configs: Settings):
     super(Nivel, self).__init__()
