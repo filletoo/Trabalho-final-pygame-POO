@@ -2,9 +2,7 @@ import pygame
 from pygame.sprite import Sprite, Group
 from configuracoes import Settings
 from tiros import TiroInimigo
-from pensa_num_nome import Powerup
 import math
-import random
 
 class NaveInimiga(Sprite):
     def __init__(self, screen, configs: Settings, tipo, posx, posy):
@@ -24,14 +22,18 @@ class NaveInimiga(Sprite):
         self.image_original = configs.imagem_nave.copy()
         self.image_original = pygame.transform.scale(self.image_original, configs.tam_nave)
         self.image = self.image_original.copy()
+
         self.filtro_dano = pygame.Surface(self.image.get_size(), pygame.SRCALPHA)
         self.filtro_dano.fill((255, 90, 90, 255))
+
         self.rect = self.image.get_rect()
         self.screen_rect = screen.get_rect()
     
         #posicao inicial
         self.rect.x = posx
         self.rect.y = posy
+
+        #flags
         self.danificado = False
         self.ultimo_dano = 0
 
@@ -80,40 +82,44 @@ class NaveInimiga(Sprite):
         self.danificado = True
         self.ultimo_dano = pygame.time.get_ticks()
 
-class Nuvem(Sprite):
-    def __init__(self, screen, configs: Settings, posx, posy):
-        super(Nuvem, self).__init__()
-        self.screen = screen
-        self.configs = configs
+class Explosao(Sprite):
+  def __init__(self, screen: pygame.Surface, configs: Settings, posx, posy):
+    super(Explosao, self).__init__()
+    self.screen = screen
+    self.screen_rect = screen.get_rect()
+    self.configs = configs
 
-        #configuracoes
-        self.dano = configs.nuvem_dano
-        self.ja_jogou = False
-        self.speed = configs.nuvem_spd
-        self.vai_soltar_powerup = random.random() < 0.5
-        self.ja_soltou_powerup = False
-        self.x_soltar_powerup = random.randint(120, configs.screen_width - 80)
+    #imagem
+    self.quant_frames = 5
+    self.frames = []
+    self.rects = []
+    self.ultimo_frame = pygame.time.get_ticks()
+    self.frame_atual = 0
+    self.son = pygame.mixer.Sound("sounds/explosao.wav")
 
-        #imagem
-        self.image = configs.imagem_nuvem.copy()
-        self.image = pygame.transform.scale(self.image, configs.tam_nuvem)
-        self.rect = self.image.get_rect()
-        self.screen_rect = screen.get_rect()
+    for i in range(1, self.quant_frames + 1):
+       frame = pygame.image.load(f"images/explosoes/explosao_{i}.png").convert_alpha()
+       frame = pygame.transform.scale(frame, configs.tam_explosao)
+       rect = frame.get_rect()
+       rect.x, rect.y = posx, posy
+       self.frames.append(frame)
+       self.rects.append(rect)
 
-        #posicao inicial
-        self.rect.x = posx
-        self.rect.y = posy
+    self.image = self.frames[0]
+    self.rect = self.rects[0]
 
-    def draw(self):
-        self.screen.blit(self.image, self.rect)
+  def update(self):
+     time = pygame.time.get_ticks()
+     intervalo = self.configs.explosao_duracao / self.quant_frames
+     if self.frame_atual > self.quant_frames - 2:
+        self.kill()
 
-    def update(self):
-        if self.rect.right < 0:
-            self.kill() #para eles nao atirar de fora da tela 
-        else:
-            self.rect.x += self.speed
+     elif (time - self.ultimo_frame) >= intervalo:
+        self.frame_atual += 1
+        self.image = self.frames[self.frame_atual]
+        self.rect = self.rects[self.frame_atual]
+        self.ultimo_frame = time
 
-    def jogar_powerup(self, powerups: Group):
-     if (self.vai_soltar_powerup and not self.ja_soltou_powerup and self.rect.centerx <= self.x_soltar_powerup ):
-            powerups.add(Powerup(self.screen, self.configs, self))
-            self.ja_soltou_powerup = True
+  def draw(self):
+     self.screen.blit(self.image, self.rect)
+     #self.son.play()

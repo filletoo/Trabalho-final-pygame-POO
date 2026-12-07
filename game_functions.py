@@ -10,8 +10,10 @@ from pensa_num_nome import Explosao, Powerup
 def check_eventos(evento: pygame.Event, jogo):
     if evento.type == pygame.KEYDOWN:
         check_keydown_events(evento, jogo.player)
+
     elif evento.type == pygame.KEYUP:
         check_keyup_events(evento, jogo.player)
+        
     elif evento.type == pygame.MOUSEBUTTONDOWN:
         check_mouse_events(jogo.player, jogo)
 
@@ -35,9 +37,10 @@ def check_keydown_events(evento, player: Aviao):
     if evento.key == pygame.K_SPACE:
         player.atirando = True
 
-    if evento.key == pygame.K_q or evento.key == pygame.K_ESCAPE:
+    if evento.key == pygame.K_q or evento.key == pygame.K_ESCAPE and not player.jogar:
         pygame.quit()
         sys.exit()
+
     if evento.key == pygame.K_r:
         player.jogar_de_novo = True
 
@@ -65,15 +68,17 @@ def check_keyup_events(evento, player: Aviao):
 
 def check_mouse_events(player: Aviao, jogo):
     mouse_x, mouse_y = pygame.mouse.get_pos()
+
     for b in jogo.menu.botoes:
         botao_clickado = b.rect.collidepoint(mouse_x, mouse_y)
+
         if botao_clickado and not player.jogar:
             if b.nome == 'botao_jogar':
                 player.jogar = True
+
             elif b.nome == 'botao_sair':
                 jogo.quit = True
         
-
 def spawn_nave_wave(screen, naves: Group, ultimo_spawn, configs: Settings):
     time = pygame.time.get_ticks()
     if (time - ultimo_spawn >= configs.cooldown_nave_spawn):
@@ -124,6 +129,7 @@ def check_colisoes(
       False,  # não destrói a nave imediatamente para descontar a vida
       collided=lambda bala, nave: bala.hitbox.colliderect(nave.rect),
   )
+
   for bala, naves_atingidas in acertos_naves.items():
     for nave in naves_atingidas:
       nave.danificar(bala.dano)
@@ -149,14 +155,11 @@ def check_colisoes(
       collided=lambda p, bala: p.rect.colliderect(bala.hitbox),
   )
 
-  
-
   if not player.invencivel:
     for bala in acertos_player:
         player.danificar(bala.dano)
         player.son.play()    
-    
-        
+  
     # 3. Colisão direta de naves contra o player
     for nave in pygame.sprite.spritecollide(player, naves, True):
         player.danificar(nave.dano)
