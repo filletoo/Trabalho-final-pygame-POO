@@ -57,10 +57,10 @@ class Settings():
         self.tam_botao = (400, 200)
 
         #configuração do menu
-        self.largura_botao = 200        
-        self.posy_botao = 200
-        self.posx_botao_jogar = -90
-        self.posx_botao_sair = 90        
+        self.largura_botao = 0.206        
+        self.centro_botoes = (0.5, 0.833) 
+        self.espaco_botoes = 0.1125         
+       
 
         #cooldowns e timers
         self.cooldown_nave_spawn = 4000 #ms
